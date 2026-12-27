@@ -14,7 +14,7 @@ from app.core.exceptions import register_exception_handlers
 from app.core.logging import setup_logging
 from app.database.indexes import ensure_indexes
 from app.database.mongodb import mongodb_manager
-from app.database.seed import seed_official_domains
+from app.database.seed import seed_official_domains, seed_sample_schemes
 
 settings = get_settings()
 setup_logging(settings.log_level)
@@ -31,6 +31,8 @@ async def lifespan(_: FastAPI):
             db = mongodb_manager.get_database()
             await ensure_indexes(db)
             await seed_official_domains(db)
+            if settings.is_dev_or_test:
+                await seed_sample_schemes(db)
         except (PyMongoError, OSError, ValueError) as exc:
             logger.warning(
                 "MongoDB index/seed initialization encountered an error: %s. "

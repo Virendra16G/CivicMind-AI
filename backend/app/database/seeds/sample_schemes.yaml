@@ -1,0 +1,720 @@
+# Clearly Marked Sample Development Scheme Records — CivicMind AI (Phase 2)
+#
+# IMPORTANT NOTICE:
+# These entries are SAMPLE DEVELOPMENT RECORDS referencing real official portal
+# domains for local development and testing. They are NOT official government
+# notifications. Always verify current eligibility, benefits, and deadlines on
+# the official portal URL listed in each record.
+
+version: 1
+schemes:
+  # ==================== SCHOLARSHIPS ====================
+  - slug: sample-mh-post-matric-obc-scholarship
+    domain: scholarship
+    sub_category: post_matric
+    level: state
+    state_code: MH
+    is_sample_record: true
+    department:
+      en: "OBC, SEBC, VJNT & SBC Welfare Department, Maharashtra (Sample)"
+      mr: "इतर मागास बहुजन कल्याण विभाग, महाराष्ट्र (नमुना नोंद)"
+    title:
+      en: "[SAMPLE] Post-Matric Scholarship for OBC Students (Maharashtra)"
+      mr: "[नमुना] इतर मागासवर्गीय विद्यार्थ्यांसाठी मॅट्रिकोत्तर शिष्यवृत्ती (महाराष्ट्र)"
+    summary:
+      en: "Sample development record modeling tuition and exam fee support for eligible OBC students pursuing post-matric education in Maharashtra."
+      mr: "महाराष्ट्रातील मॅट्रिकोत्तर शिक्षण घेणाऱ्या पात्र इतर मागासवर्गीय विद्यार्थ्यांसाठी शुल्क सहाय्याची नमुना विकास नोंद."
+    benefits:
+      en:
+        - "Tuition and examination fee reimbursement as per course category (verify exact slab on MahaDBT)."
+        - "Maintenance allowance where applicable under official GR rules."
+      mr:
+        - "अभ्यासक्रमानुसार शिक्षण व परीक्षा शुल्क प्रतिपूर्ती (अधिकृत महाडीबीटी पोर्टलवर तपासा)."
+    eligibility_rules:
+      state_codes: ["MH"]
+      domicile_required: true
+      min_age: 15
+      max_age: null
+      genders: ["male", "female", "other"]
+      categories: ["OBC"]
+      max_annual_income: 150000
+      education_levels: ["higher_secondary", "diploma", "undergraduate", "postgraduate"]
+      farmer_only: false
+      max_land_acres: null
+      disability_required: false
+      bpl_required: false
+      custom_conditions:
+        en:
+          - "Must be enrolled in a recognized post-matric institution in Maharashtra."
+          - "Confirm current academic-year attendance and renewal rules on MahaDBT."
+        mr:
+          - "महाराष्ट्रातील मान्यताप्राप्त महाविद्यालयात प्रवेश आवश्यक."
+    required_documents:
+      - name: { en: "Income Certificate (Tehsildar)", mr: "उत्पन्नाचा दाखला (तहसीलदार)" }
+        mandatory: true
+      - name: { en: "Caste Certificate", mr: "जात प्रमाणपत्र" }
+        mandatory: true
+      - name: { en: "Maharashtra Domicile Certificate", mr: "महाराष्ट्र अधिवास प्रमाणपत्र" }
+        mandatory: true
+      - name: { en: "Previous Academic Year Marksheet", mr: "मागील शैक्षणिक वर्षाची गुणपत्रिका" }
+        mandatory: true
+    application_process:
+      en:
+        - "Visit the official MahaDBT portal and create/update your applicant profile."
+        - "Select the Post-Matric Scholarship scheme under the relevant department."
+        - "Upload verified supporting documents and submit before the portal deadline."
+      mr:
+        - "अधिकृत महाडीबीटी पोर्टलवर नोंदणी करून प्रोफाइल पूर्ण करा."
+        - "योग्य विभागांतर्गत मॅट्रिकोत्तर शिष्यवृत्ती निवडा आणि अर्ज सादर करा."
+    important_dates:
+      en: "Check the official MahaDBT portal for current academic-year application and renewal deadlines."
+      mr: "चालू शैक्षणिक वर्षाच्या अंतिम तारखांसाठी अधिकृत महाडीबीटी पोर्टल तपासा."
+    official_url: "https://mahadbt.maharashtra.gov.in/"
+    deadline: "2027-03-31T23:59:59Z"
+    is_rolling_deadline: false
+    tags: ["sample", "mahadbt", "obc", "scholarship", "post-matric", "maharashtra"]
+    crop_categories: []
+    source_verification_status: verified
+
+  - slug: sample-central-nsp-merit-scholarship
+    domain: scholarship
+    sub_category: merit
+    level: central
+    state_code: CENTRAL
+    is_sample_record: true
+    department:
+      en: "Department of Higher Education, Government of India (Sample)"
+      mr: "उच्च शिक्षण विभाग, भारत सरकार (नमुना नोंद)"
+    title:
+      en: "[SAMPLE] Central Sector Merit Scholarship for College Students"
+      mr: "[नमुना] महाविद्यालयीन विद्यार्थ्यांसाठी केंद्रीय गुणवत्ता शिष्यवृत्ती"
+    summary:
+      en: "Sample development record modeling central merit-based financial assistance for meritorious students from low-to-middle income families across India."
+      mr: "भारतातील गुणवत्ताधारक महाविद्यालयीन विद्यार्थ्यांसाठी केंद्रीय शिष्यवृत्तीची नमुना नोंद."
+    benefits:
+      en:
+        - "Annual scholarship disbursement via DBT (verify current rates on NSP)."
+      mr:
+        - "डीबीटीद्वारे वार्षिक शिष्यवृत्ती सहाय्य (एनएसपी पोर्टलवर अद्ययावत रक्कम तपासा)."
+    eligibility_rules:
+      state_codes: ["CENTRAL", "MH"]
+      domicile_required: false
+      min_age: 17
+      max_age: 28
+      genders: ["male", "female", "other"]
+      categories: ["General", "OBC", "SC", "ST", "EWS", "VJNT", "SBC", "SEBC"]
+      max_annual_income: 450000
+      education_levels: ["undergraduate", "postgraduate"]
+      farmer_only: false
+      max_land_acres: null
+      disability_required: false
+      bpl_required: false
+      custom_conditions:
+        en:
+          - "Must meet the Class 12 board percentile cutoff published on the National Scholarship Portal."
+        mr:
+          - "राष्ट्रीय शिष्यवृत्ती पोर्टलवरील इयत्ता १२वी गुणवत्ता निकष पूर्ण करणे आवश्यक."
+    required_documents:
+      - name: { en: "Class 12 Marksheet", mr: "इयत्ता १२वी गुणपत्रिका" }
+        mandatory: true
+      - name: { en: "Family Income Certificate", mr: "कौटुंबिक उत्पन्नाचा दाखला" }
+        mandatory: true
+      - name: { en: "Bonafide Student Certificate", mr: "बोनाफाईड प्रमाणपत्र" }
+        mandatory: true
+    application_process:
+      en:
+        - "Register on the National Scholarship Portal (scholarships.gov.in)."
+        - "Complete One-Time Registration (OTR) and apply under Central Schemes."
+      mr:
+        - "राष्ट्रीय शिष्यवृत्ती पोर्टलवर (scholarships.gov.in) नोंदणी करून अर्ज करा."
+    important_dates:
+      en: "Typically opens annually in Q3/Q4; confirm live dates on scholarships.gov.in."
+      mr: "अधिकृत तारखांसाठी scholarships.gov.in पोर्टल तपासा."
+    official_url: "https://scholarships.gov.in/"
+    deadline: "2027-01-31T23:59:59Z"
+    is_rolling_deadline: false
+    tags: ["sample", "nsp", "central", "merit", "undergraduate", "scholarship"]
+    crop_categories: []
+    source_verification_status: verified
+
+  - slug: sample-mh-tuition-fee-reimbursement-ews
+    domain: scholarship
+    sub_category: tuition_reimbursement
+    level: state
+    state_code: MH
+    is_sample_record: true
+    department:
+      en: "Directorate of Higher & Technical Education, Maharashtra (Sample)"
+      mr: "उच्च व तंत्र शिक्षण संचालनालय, महाराष्ट्र (नमुना नोंद)"
+    title:
+      en: "[SAMPLE] Tuition Fee Assistance for Economically Weaker Students (Maharashtra)"
+      mr: "[नमुना] आर्थिकदृष्ट्या दुर्बल विद्यार्थ्यांसाठी शिक्षण शुल्क सहाय्य (महाराष्ट्र)"
+    summary:
+      en: "Sample development record modeling tuition fee reimbursement for economically weaker students enrolled in professional courses in Maharashtra."
+      mr: "महाराष्ट्रातील व्यावसायिक अभ्यासक्रमांतील आर्थिकदृष्ट्या दुर्बल विद्यार्थ्यांसाठी शुल्क सहाय्याची नमुना नोंद."
+    benefits:
+      en:
+        - "Partial tuition fee reimbursement as per CAP admission rules (verify on MahaDBT)."
+      mr:
+        - "कॅप प्रवेश नियमांनुसार शिक्षण शुल्क प्रतिपूर्ती (महाडीबीटीवर तपासा)."
+    eligibility_rules:
+      state_codes: ["MH"]
+      domicile_required: true
+      min_age: 16
+      max_age: null
+      genders: ["male", "female", "other"]
+      categories: ["General", "EWS", "SEBC"]
+      max_annual_income: 800000
+      education_levels: ["diploma", "undergraduate", "postgraduate"]
+      farmer_only: false
+      max_land_acres: null
+      disability_required: false
+      bpl_required: false
+      custom_conditions:
+        en:
+          - "Admission through Centralized Admission Process (CAP) in an eligible institution."
+        mr:
+          - "केंद्रीय प्रवेश प्रक्रियेद्वारे (CAP) प्रवेश घेतलेला असावा."
+    required_documents:
+      - name: { en: "Income Certificate (below Rs. 8 Lakh)", mr: "उत्पन्नाचा दाखला (८ लाखांच्या आत)" }
+        mandatory: true
+      - name: { en: "CAP Allotment Letter", mr: "कॅप प्रवेश पत्र" }
+        mandatory: true
+      - name: { en: "Maharashtra Domicile Certificate", mr: "अधिवास प्रमाणपत्र" }
+        mandatory: true
+    application_process:
+      en:
+        - "Log in to MahaDBT, choose Directorate of Technical/Higher Education, and submit application."
+      mr:
+        - "महाडीबीटी पोर्टलवर लॉगिन करून उच्च व तंत्र शिक्षण विभागाअंतर्गत अर्ज करा."
+    important_dates:
+      en: "Refer to MahaDBT academic calendar for exact opening and closing dates."
+      mr: "अचूक तारखांसाठी महाडीबीटी शैक्षणिक वेळापत्रक पहा."
+    official_url: "https://mahadbt.maharashtra.gov.in/"
+    deadline: "2027-04-30T23:59:59Z"
+    is_rolling_deadline: false
+    tags: ["sample", "mahadbt", "ews", "tuition", "engineering", "maharashtra"]
+    crop_categories: []
+    source_verification_status: verified
+
+  # ==================== AGRICULTURE ====================
+  - slug: sample-farmer-income-support-pmkisan
+    domain: agriculture
+    sub_category: income_support
+    level: central
+    state_code: CENTRAL
+    is_sample_record: true
+    department:
+      en: "Department of Agriculture & Farmers Welfare (Sample)"
+      mr: "कृषी व शेतकरी कल्याण विभाग (नमुना नोंद)"
+    title:
+      en: "[SAMPLE] Direct Farmer Income Support (PM-KISAN Reference)"
+      mr: "[नमुना] शेतकरी सन्मान निधी सहाय्य (पीएम-किसान संदर्भ)"
+    summary:
+      en: "Sample development record modeling direct income support installments for landholding farmer families across Maharashtra and India."
+      mr: "महाराष्ट्र व भारतातील भूधारक शेतकरी कुटुंबांसाठी थेट आर्थिक सहाय्याची नमुना नोंद."
+    benefits:
+      en:
+        - "Direct Benefit Transfer (DBT) installments to verified farmer accounts (confirm amount and schedule on pmkisan.gov.in)."
+      mr:
+        - "शेतकऱ्यांच्या बँक खात्यात थेट अनुदान जमा (pmkisan.gov.in वर अद्ययावत तपशील तपासा)."
+    eligibility_rules:
+      state_codes: ["CENTRAL", "MH"]
+      domicile_required: false
+      min_age: 18
+      max_age: null
+      genders: ["male", "female", "other"]
+      categories: ["General", "OBC", "SC", "ST", "EWS", "VJNT", "SBC", "SEBC"]
+      max_annual_income: null
+      education_levels: []
+      farmer_only: true
+      max_land_acres: null
+      disability_required: false
+      bpl_required: false
+      custom_conditions:
+        en:
+          - "Must hold cultivable land records (7/12 extract in Maharashtra) and not fall under exclusion categories."
+        mr:
+          - "शेतीयोग्य जमिनीचा ७/१२ उतारा आवश्यक."
+    required_documents:
+      - name: { en: "7/12 Land Extract (Satbara) & 8A", mr: "७/१२ उतारा व ८अ" }
+        mandatory: true
+      - name: { en: "Bank Passbook (DBT Linked)", mr: "बँक पासबुक (डीबीटी संलग्न)" }
+        mandatory: true
+    application_process:
+      en:
+        - "Register through pmkisan.gov.in or your local CSC / Agriculture Assistant."
+        - "Complete e-KYC and land seeding verification."
+      mr:
+        - "pmkisan.gov.in पोर्टलवर किंवा नजीकच्या कृषी सहाय्यकाकडे नोंदणी करा."
+    important_dates:
+      en: "Rolling enrollment; verify installment cutoffs on pmkisan.gov.in."
+      mr: "निरंतर नोंदणी; हप्त्यांच्या तारखांसाठी pmkisan.gov.in तपासा."
+    official_url: "https://pmkisan.gov.in/"
+    deadline: null
+    is_rolling_deadline: true
+    tags: ["sample", "pmkisan", "farmer", "income-support", "dbt", "agriculture"]
+    crop_categories: ["Foodgrains", "Pulses", "Oilseeds", "Horticulture"]
+    source_verification_status: verified
+
+  - slug: sample-mh-micro-irrigation-subsidy
+    domain: agriculture
+    sub_category: irrigation_subsidy
+    level: state
+    state_code: MH
+    is_sample_record: true
+    department:
+      en: "Department of Agriculture, Government of Maharashtra (Sample)"
+      mr: "कृषी विभाग, महाराष्ट्र शासन (नमुना नोंद)"
+    title:
+      en: "[SAMPLE] Maharashtra Micro-Irrigation (Drip & Sprinkler) Subsidy"
+      mr: "[नमुना] महाराष्ट्र सूक्ष्म सिंचन (ठिबक व तुषार) अनुदान योजना"
+    summary:
+      en: "Sample development record modeling state and central micro-irrigation subsidies for water-efficient farming across Maharashtra districts."
+      mr: "महाराष्ट्रातील शेतकऱ्यांसाठी ठिबक व तुषार सिंचन अनुदानाची नमुना नोंद."
+    benefits:
+      en:
+        - "Subsidy percentage based on small/marginal vs. other farmer classification (verify current caps on krishi.maharashtra.gov.in)."
+      mr:
+        - "अल्पभूधारक व इतर शेतकऱ्यांसाठी नियमांनुसार अनुदान (अधिकृत कृषी पोर्टलवर तपासा)."
+    eligibility_rules:
+      state_codes: ["MH"]
+      domicile_required: true
+      min_age: 18
+      max_age: null
+      genders: ["male", "female", "other"]
+      categories: ["General", "OBC", "SC", "ST", "EWS", "VJNT", "SBC", "SEBC"]
+      max_annual_income: null
+      education_levels: []
+      farmer_only: true
+      max_land_acres: 12.35
+      disability_required: false
+      bpl_required: false
+      custom_conditions:
+        en:
+          - "Verified water source and 7/12 extract in applicant's name."
+        mr:
+          - "अर्जदाराच्या नावे ७/१२ उतारा आणि सिंचन स्रोत आवश्यक."
+    required_documents:
+      - name: { en: "7/12 & 8A Land Records", mr: "७/१२ व ८अ उतारा" }
+        mandatory: true
+      - name: { en: "Approved Equipment Quotation", mr: "मान्यताप्राप्त संचाचे कोटेशन" }
+        mandatory: true
+    application_process:
+      en:
+        - "Apply online through MahaDBT Farmer portal under Agricultural Mechanization & Irrigation."
+        - "Obtain pre-sanction approval before installing equipment."
+      mr:
+        - "महाडीबीटी शेतकरी पोर्टलवरून अर्ज करा आणि पूर्वसंमतीनंतरच संच बसवा."
+    important_dates:
+      en: "Lottery/selection cycles announced periodically on MahaDBT & Krishi Vibhag portal."
+      mr: "निवड प्रक्रियेच्या तारखांसाठी कृषी विभाग पोर्टल पहा."
+    official_url: "https://krishi.maharashtra.gov.in/"
+    deadline: null
+    is_rolling_deadline: true
+    tags: ["sample", "drip", "sprinkler", "irrigation", "subsidy", "maharashtra", "agriculture"]
+    crop_categories: ["Sugarcane", "Cotton", "Grapes", "Pomegranate", "Vegetables"]
+    source_verification_status: verified
+
+  - slug: sample-crop-insurance-pmfby
+    domain: agriculture
+    sub_category: crop_insurance
+    level: central
+    state_code: CENTRAL
+    is_sample_record: true
+    department:
+      en: "Ministry of Agriculture & Farmers Welfare (Sample)"
+      mr: "कृषी व शेतकरी कल्याण मंत्रालय (नमुना नोंद)"
+    title:
+      en: "[SAMPLE] Crop Insurance Protection (PMFBY Reference)"
+      mr: "[नमुना] पीक विमा संरक्षण योजना (पीएमएफबीवाय संदर्भ)"
+    summary:
+      en: "Sample development record modeling seasonal Kharif and Rabi crop insurance coverage against natural calamities, pests, and weather risks."
+      mr: "नैसर्गिक आपत्ती व हवामान बदलापासून खरीप व रब्बी पिकांच्या संरक्षणासाठी नमुना नोंद."
+    benefits:
+      en:
+        - "Financial claim settlement against notified crop loss (verify seasonal premium & notified crops on pmfby.gov.in)."
+      mr:
+        - "अधिसूचित पीक नुकसानीस विमा भरपाई (pmfby.gov.in वर हंगामी तपशील पहा)."
+    eligibility_rules:
+      state_codes: ["CENTRAL", "MH"]
+      domicile_required: false
+      min_age: 18
+      max_age: null
+      genders: ["male", "female", "other"]
+      categories: ["General", "OBC", "SC", "ST", "EWS", "VJNT", "SBC", "SEBC"]
+      max_annual_income: null
+      education_levels: []
+      farmer_only: true
+      max_land_acres: null
+      disability_required: false
+      bpl_required: false
+      custom_conditions:
+        en:
+          - "Must cultivate notified Kharif or Rabi crops in the notified revenue circle."
+        mr:
+          - "अधिसूचित महसूल मंडळात खरीप किंवा रब्बी पिकाची लागवड आवश्यक."
+    required_documents:
+      - name: { en: "Crop Sowing Certificate / e-Pik Pahani", mr: "ई-पीक पाहणी / पीक पेरा प्रमाणपत्र" }
+        mandatory: true
+      - name: { en: "7/12 Land Record", mr: "७/१२ उतारा" }
+        mandatory: true
+    application_process:
+      en:
+        - "Enroll before seasonal cutoff via pmfby.gov.in, CSC center, or participating bank."
+      mr:
+        - "हंगामी अंतिम तारखेपूर्वी pmfby.gov.in किंवा सीएससी केंद्राद्वारे अर्ज करा."
+    important_dates:
+      en: "Seasonal cutoffs apply separately for Kharif and Rabi seasons on pmfby.gov.in."
+      mr: "खरीप व रब्बी हंगामासाठी स्वतंत्र अंतिम तारखा pmfby.gov.in वर पहा."
+    official_url: "https://pmfby.gov.in/"
+    deadline: "2027-07-31T23:59:59Z"
+    is_rolling_deadline: false
+    tags: ["sample", "pmfby", "crop-insurance", "kharif", "rabi", "agriculture"]
+    crop_categories: ["Soybean", "Cotton", "Tur", "Wheat", "Gram", "Jowar"]
+    source_verification_status: verified
+
+  # ==================== CITIZEN WELFARE (6 CATEGORIES) ====================
+  - slug: sample-mh-women-child-welfare
+    domain: welfare
+    sub_category: women_child
+    level: state
+    state_code: MH
+    is_sample_record: true
+    department:
+      en: "Women & Child Development Department, Maharashtra (Sample)"
+      mr: "महिला व बाल विकास विभाग, महाराष्ट्र (नमुना नोंद)"
+    title:
+      en: "[SAMPLE] Women Financial Empowerment Assistance (Maharashtra)"
+      mr: "[नमुना] महिला आर्थिक सक्षमीकरण सहाय्य योजना (महाराष्ट्र)"
+    summary:
+      en: "Sample development record modeling direct financial welfare support for eligible women residents of Maharashtra."
+      mr: "महाराष्ट्रातील पात्र महिलांसाठी आर्थिक सहाय्य योजनेची नमुना नोंद."
+    benefits:
+      en:
+        - "Monthly direct bank transfer assistance (verify current rules and amount on official portal)."
+      mr:
+        - "पात्र महिलांच्या खात्यात थेट मासिक सहाय्य (अधिकृत पोर्टलवर अटी तपासा)."
+    eligibility_rules:
+      state_codes: ["MH"]
+      domicile_required: true
+      min_age: 21
+      max_age: 65
+      genders: ["female"]
+      categories: ["General", "OBC", "SC", "ST", "EWS", "VJNT", "SBC", "SEBC"]
+      max_annual_income: 250000
+      education_levels: []
+      farmer_only: false
+      max_land_acres: null
+      disability_required: false
+      bpl_required: false
+      custom_conditions:
+        en:
+          - "Confirm family income and exclusion criteria on the official Maharashtra WCD portal."
+        mr:
+          - "कौटुंबिक उत्पन्न व इतर अटी अधिकृत पोर्टलवर तपासा."
+    required_documents:
+      - name: { en: "Maharashtra Domicile / Birth Proof", mr: "अधिवास किंवा जन्म दाखला" }
+        mandatory: true
+      - name: { en: "Family Income Proof / Ration Card", mr: "उत्पन्नाचा दाखला / रेशन कार्ड" }
+        mandatory: true
+    application_process:
+      en:
+        - "Apply via the official Maharashtra Women & Child Development portal or local Anganwadi/Setu center."
+      mr:
+        - "अधिकृत पोर्टल किंवा अंगणवाडी/सेतू केंद्राद्वारे अर्ज सादर करा."
+    important_dates:
+      en: "Check official portal notifications for active enrollment windows."
+      mr: "सक्रिय अर्ज कालावधीसाठी अधिकृत पोर्टल सूचना पहा."
+    official_url: "https://ladakibahin.maharashtra.gov.in/"
+    deadline: null
+    is_rolling_deadline: true
+    tags: ["sample", "women", "child", "welfare", "maharashtra"]
+    crop_categories: []
+    source_verification_status: verified
+
+  - slug: sample-youth-skill-welfare
+    domain: welfare
+    sub_category: youth
+    level: central
+    state_code: CENTRAL
+    is_sample_record: true
+    department:
+      en: "Skill Development & Youth Welfare (Sample)"
+      mr: "कौशल्य विकास व युवक कल्याण विभाग (नमुना नोंद)"
+    title:
+      en: "[SAMPLE] Youth Skill Training & Apprenticeship Support"
+      mr: "[नमुना] युवक कौशल्य प्रशिक्षण व उमेदवारी सहाय्य"
+    summary:
+      en: "Sample development record modeling industry-aligned vocational training and stipend support for youth."
+      mr: "युवकांसाठी व्यावसायिक कौशल्य प्रशिक्षण व विद्यावेतन सहाय्याची नमुना नोंद."
+    benefits:
+      en:
+        - "Free certified vocational training and placement assistance (verify current programs on myscheme.gov.in)."
+      mr:
+        - "प्रमाणित कौशल्य प्रशिक्षण व रोजगार सहाय्य (myscheme.gov.in वर तपासा)."
+    eligibility_rules:
+      state_codes: ["CENTRAL", "MH"]
+      domicile_required: false
+      min_age: 18
+      max_age: 35
+      genders: ["male", "female", "other"]
+      categories: ["General", "OBC", "SC", "ST", "EWS", "VJNT", "SBC", "SEBC"]
+      max_annual_income: null
+      education_levels: ["secondary", "higher_secondary", "diploma", "undergraduate"]
+      farmer_only: false
+      max_land_acres: null
+      disability_required: false
+      bpl_required: false
+      custom_conditions:
+        en:
+          - "Open to youth seeking certified skill enhancement."
+        mr:
+          - "प्रमाणित कौशल्य विकासासाठी इच्छुक युवकांसाठी."
+    required_documents:
+      - name: { en: "Age & Education Proof", mr: "वय व शैक्षणिक पात्रता प्रमाणपत्र" }
+        mandatory: true
+    application_process:
+      en:
+        - "Browse verified youth skill schemes on myscheme.gov.in and follow the linked ministry portal."
+      mr:
+        - "myscheme.gov.in वर संबंधित युवक योजना तपासून अधिकृत पोर्टलवर अर्ज करा."
+    important_dates:
+      en: "Batch-based enrollment throughout the year."
+      mr: "वर्षभर बॅचनुसार प्रवेश उपलब्ध."
+    official_url: "https://myscheme.gov.in/"
+    deadline: null
+    is_rolling_deadline: true
+    tags: ["sample", "youth", "skill", "training", "welfare"]
+    crop_categories: []
+    source_verification_status: verified
+
+  - slug: sample-housing-assistance-pmay
+    domain: welfare
+    sub_category: housing
+    level: central
+    state_code: CENTRAL
+    is_sample_record: true
+    department:
+      en: "Ministry of Housing & Urban Affairs (Sample)"
+      mr: "गृहनिर्माण व शहरी व्यवहार मंत्रालय (नमुना नोंद)"
+    title:
+      en: "[SAMPLE] Affordable Housing Support (PMAY Reference)"
+      mr: "[नमुना] परवडणारे गृहनिर्माण सहाय्य (पीएमएवाय संदर्भ)"
+    summary:
+      en: "Sample development record modeling affordable housing assistance for economically weaker and low-income families without a pucca house."
+      mr: "पक्के घर नसलेल्या आर्थिकदृष्ट्या दुर्बल कुटुंबांसाठी घरकुल सहाय्याची नमुना नोंद."
+    benefits:
+      en:
+        - "Housing construction subsidy / interest assistance as per EWS/LIG norms (verify on pmaymis.gov.in)."
+      mr:
+        - "नियमांनुसार घरकुल बांधकाम अनुदान (pmaymis.gov.in वर तपासा)."
+    eligibility_rules:
+      state_codes: ["CENTRAL", "MH"]
+      domicile_required: false
+      min_age: 18
+      max_age: null
+      genders: ["male", "female", "other"]
+      categories: ["General", "OBC", "SC", "ST", "EWS", "VJNT", "SBC", "SEBC"]
+      max_annual_income: 300000
+      education_levels: []
+      farmer_only: false
+      max_land_acres: null
+      disability_required: false
+      bpl_required: false
+      custom_conditions:
+        en:
+          - "Beneficiary family should not own a pucca house anywhere in India."
+        mr:
+          - "लाभार्थी कुटुंबाच्या नावे भारतात पक्के घर नसावे."
+    required_documents:
+      - name: { en: "Income Certificate", mr: "उत्पन्नाचा दाखला" }
+        mandatory: true
+      - name: { en: "Residence Proof", mr: "रहिवासी पुरावा" }
+        mandatory: true
+    application_process:
+      en:
+        - "Check beneficiary status and apply via pmaymis.gov.in or Urban Local Body / Gram Panchayat."
+      mr:
+        - "pmaymis.gov.in किंवा स्थानिक स्वराज्य संस्थेमार्फत अर्ज करा."
+    important_dates:
+      en: "Refer to pmaymis.gov.in for current phase notifications."
+      mr: "चालू टप्प्याच्या सूचनांसाठी pmaymis.gov.in तपासा."
+    official_url: "https://pmaymis.gov.in/"
+    deadline: null
+    is_rolling_deadline: true
+    tags: ["sample", "housing", "pmay", "gharkul", "welfare"]
+    crop_categories: []
+    source_verification_status: verified
+
+  - slug: sample-mh-health-assistance-mjpjay
+    domain: welfare
+    sub_category: health
+    level: state
+    state_code: MH
+    is_sample_record: true
+    department:
+      en: "State Health Assurance Society, Maharashtra (Sample)"
+      mr: "राज्य आरोग्य हमी सोसायटी, महाराष्ट्र (नमुना नोंद)"
+    title:
+      en: "[SAMPLE] Cashless Hospitalization Cover (MJPJAY / PM-JAY Reference)"
+      mr: "[नमुना] कॅशलेस आरोग्य उपचार विमा (महात्मा फुले जन आरोग्य संदर्भ)"
+    summary:
+      en: "Sample development record modeling cashless secondary and tertiary hospitalization coverage at empaneled hospitals in Maharashtra."
+      mr: "महाराष्ट्रातील संलग्न रुग्णालयांमध्ये कॅशलेस उपचारांच्या आरोग्य योजनेची नमुना नोंद."
+    benefits:
+      en:
+        - "Cashless treatment coverage at empaneled public and private hospitals (verify coverage limit on jeevandayee.gov.in)."
+      mr:
+        - "संलग्न रुग्णालयांमध्ये कॅशलेस उपचार (jeevandayee.gov.in वर मर्यादा तपासा)."
+    eligibility_rules:
+      state_codes: ["MH"]
+      domicile_required: true
+      min_age: null
+      max_age: null
+      genders: ["male", "female", "other"]
+      categories: ["General", "OBC", "SC", "ST", "EWS", "VJNT", "SBC", "SEBC"]
+      max_annual_income: null
+      education_levels: []
+      farmer_only: false
+      max_land_acres: null
+      disability_required: false
+      bpl_required: false
+      custom_conditions:
+        en:
+          - "Verify current ration card / domicile eligibility rules on jeevandayee.gov.in."
+        mr:
+          - "सध्याच्या पात्रता अटी jeevandayee.gov.in वर तपासा."
+    required_documents:
+      - name: { en: "Ration Card / Domicile Proof", mr: "रेशन कार्ड / अधिवास प्रमाणपत्र" }
+        mandatory: true
+    application_process:
+      en:
+        - "Visit an empaneled hospital Aarogyamitra desk or verify eligibility on jeevandayee.gov.in."
+      mr:
+        - "संलग्न रुग्णालयातील आरोग्यमित्र कक्षात किंवा jeevandayee.gov.in वर माहिती घ्या."
+    important_dates:
+      en: "Available year-round at empaneled hospitals."
+      mr: "संलग्न रुग्णालयांमध्ये वर्षभर उपलब्ध."
+    official_url: "https://jeevandayee.gov.in/"
+    deadline: null
+    is_rolling_deadline: true
+    tags: ["sample", "health", "mjpjay", "pmjay", "hospital", "maharashtra", "welfare"]
+    crop_categories: []
+    source_verification_status: verified
+
+  - slug: sample-mh-social-welfare-pension
+    domain: welfare
+    sub_category: social_welfare
+    level: state
+    state_code: MH
+    is_sample_record: true
+    department:
+      en: "Social Justice & Special Assistance Department, Maharashtra (Sample)"
+      mr: "सामाजिक न्याय व विशेष सहाय्य विभाग, महाराष्ट्र (नमुना नोंद)"
+    title:
+      en: "[SAMPLE] Senior Citizen & Destitute Social Security Pension"
+      mr: "[नमुना] ज्येष्ठ नागरिक व निराधार सामाजिक सुरक्षा निवृत्तीवेतन"
+    summary:
+      en: "Sample development record modeling monthly social security financial assistance for low-income senior citizens and vulnerable households."
+      mr: "अल्प उत्पन्न गटातील ज्येष्ठ नागरिकांसाठी मासिक सामाजिक सुरक्षा सहाय्याची नमुना नोंद."
+    benefits:
+      en:
+        - "Monthly pension transferred directly to beneficiary bank account (verify current amount on Aaple Sarkar)."
+      mr:
+        - "लाभार्थी बँक खात्यात थेट मासिक निवृत्तीवेतन (आपले सरकार पोर्टलवर तपासा)."
+    eligibility_rules:
+      state_codes: ["MH"]
+      domicile_required: true
+      min_age: 65
+      max_age: null
+      genders: ["male", "female", "other"]
+      categories: ["General", "OBC", "SC", "ST", "EWS", "VJNT", "SBC", "SEBC"]
+      max_annual_income: 50000
+      education_levels: []
+      farmer_only: false
+      max_land_acres: null
+      disability_required: false
+      bpl_required: false
+      custom_conditions:
+        en:
+          - "Confirm exact age and income limits at your Tehsil office or Aaple Sarkar portal."
+        mr:
+          - "अचूक वय व उत्पन्न मर्यादा तहसील कार्यालय किंवा आपले सरकार पोर्टलवर तपासा."
+    required_documents:
+      - name: { en: "Age Proof", mr: "वयाचा दाखला" }
+        mandatory: true
+      - name: { en: "Income Certificate / BPL Card", mr: "उत्पन्नाचा दाखला / बीपीएल कार्ड" }
+        mandatory: true
+    application_process:
+      en:
+        - "Apply online at aaplesarkar.mahaonline.gov.in or at the local Tehsil / Setu office."
+      mr:
+        - "aaplesarkar.mahaonline.gov.in किंवा तहसील/सेतू कार्यालयात अर्ज करा."
+    important_dates:
+      en: "Rolling applications accepted year-round."
+      mr: "वर्षभर अर्ज स्वीकारले जातात."
+    official_url: "https://aaplesarkar.mahaonline.gov.in/"
+    deadline: null
+    is_rolling_deadline: true
+    tags: ["sample", "pension", "senior-citizen", "social-welfare", "maharashtra"]
+    crop_categories: []
+    source_verification_status: verified
+
+  - slug: sample-mh-aaple-sarkar-citizen-services
+    domain: welfare
+    sub_category: citizen_services
+    level: state
+    state_code: MH
+    is_sample_record: true
+    department:
+      en: "Aaple Sarkar Citizen Services Portal, Maharashtra (Sample)"
+      mr: "आपले सरकार नागरिक सेवा पोर्टल, महाराष्ट्र (नमुना नोंद)"
+    title:
+      en: "[SAMPLE] Online Income, Caste & Domicile Certificate Services"
+      mr: "[नमुना] ऑनलाइन उत्पन्न, जात व अधिवास प्रमाणपत्र सेवा"
+    summary:
+      en: "Sample development record guiding citizens to obtain essential official certificates required across scholarships, agriculture, and welfare schemes."
+      mr: "शिष्यवृत्ती, कृषी व कल्याणकारी योजनांसाठी आवश्यक दाखले मिळवण्याची नमुना मार्गदर्शिका."
+    benefits:
+      en:
+        - "Time-bound online certificate issuance under Maharashtra Right to Public Services Act."
+      mr:
+        - "महाराष्ट्र लोकसेवा हक्क अधिनियमांतर्गत कालमर्यादित ऑनलाइन प्रमाणपत्रे."
+    eligibility_rules:
+      state_codes: ["MH"]
+      domicile_required: false
+      min_age: null
+      max_age: null
+      genders: ["male", "female", "other"]
+      categories: ["General", "OBC", "SC", "ST", "EWS", "VJNT", "SBC", "SEBC"]
+      max_annual_income: null
+      education_levels: []
+      farmer_only: false
+      max_land_acres: null
+      disability_required: false
+      bpl_required: false
+      custom_conditions:
+        en:
+          - "Available to residents of Maharashtra seeking official government certificates."
+        mr:
+          - "महाराष्ट्रातील सर्व नागरिकांसाठी उपलब्ध."
+    required_documents:
+      - name: { en: "Identity & Address Proof", mr: "ओळख व पत्त्याचा पुरावा" }
+        mandatory: true
+      - name: { en: "Self-Declaration Form", mr: "स्वयंघोषणापत्र" }
+        mandatory: true
+    application_process:
+      en:
+        - "Create an account on aaplesarkar.mahaonline.gov.in, select Revenue Department, and upload required proofs."
+      mr:
+        - "aaplesarkar.mahaonline.gov.in वर खाते तयार करून महसूल विभागांतर्गत अर्ज करा."
+    important_dates:
+      en: "Available 24x7 online."
+      mr: "२४x७ ऑनलाइन उपलब्ध."
+    official_url: "https://aaplesarkar.mahaonline.gov.in/"
+    deadline: null
+    is_rolling_deadline: true
+    tags: ["sample", "certificates", "income-certificate", "domicile", "aaple-sarkar", "citizen-services"]
+    crop_categories: []
+    source_verification_status: verified

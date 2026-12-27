@@ -10,7 +10,9 @@ from app.core.security import verify_password
 from app.database.indexes import (
     AUTH_TOKENS_COLLECTION,
     CITIZEN_PROFILES_COLLECTION,
+    RECENTLY_VIEWED_COLLECTION,
     REFRESH_TOKENS_COLLECTION,
+    SAVED_SCHEMES_COLLECTION,
     USERS_COLLECTION,
 )
 from app.schemas.profile import (
@@ -296,6 +298,8 @@ async def delete_user_account(
 
     uid = user_doc["_id"]
     await db[CITIZEN_PROFILES_COLLECTION].delete_many({"user_id": uid})
+    await db[SAVED_SCHEMES_COLLECTION].delete_many({"user_id": uid})
+    await db[RECENTLY_VIEWED_COLLECTION].delete_many({"user_id": uid})
     await db[REFRESH_TOKENS_COLLECTION].delete_many({"user_id": uid})
     await db[AUTH_TOKENS_COLLECTION].delete_many({"user_id": uid})
     await db[USERS_COLLECTION].delete_one({"_id": uid})

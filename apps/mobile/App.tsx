@@ -5,11 +5,16 @@ import { StatusBar } from "expo-status-bar";
 import { AuthProvider } from "./src/context/AuthContext";
 import type { RootStackParamList } from "./src/navigation/types";
 import { ConnectivityScreen } from "./src/screens/ConnectivityScreen";
+import { DashboardScreen } from "./src/screens/DashboardScreen";
 import { DomainPreviewScreen } from "./src/screens/DomainPreviewScreen";
 import { ForgotPasswordScreen } from "./src/screens/ForgotPasswordScreen";
 import { LoginScreen } from "./src/screens/LoginScreen";
 import { ProfileScreen } from "./src/screens/ProfileScreen";
 import { RegisterScreen } from "./src/screens/RegisterScreen";
+import { SavedSchemesScreen } from "./src/screens/SavedSchemesScreen";
+import { SchemeDetailScreen } from "./src/screens/SchemeDetailScreen";
+import { SchemeListScreen } from "./src/screens/SchemeListScreen";
+import { VerifyEmailScreen } from "./src/screens/VerifyEmailScreen";
 import { WelcomeScreen } from "./src/screens/WelcomeScreen";
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -43,9 +48,34 @@ export default function App() {
             options={{ title: "Create Account" }}
           />
           <Stack.Screen
+            name="VerifyEmail"
+            component={VerifyEmailScreen}
+            options={{ title: "Verify Email" }}
+          />
+          <Stack.Screen
             name="ForgotPassword"
             component={ForgotPasswordScreen}
             options={{ title: "Password Recovery" }}
+          />
+          <Stack.Screen
+            name="Dashboard"
+            component={DashboardScreen}
+            options={{ title: "Citizen Dashboard" }}
+          />
+          <Stack.Screen
+            name="SchemeList"
+            component={SchemeListScreen}
+            options={({ route }) => ({ title: route.params.title })}
+          />
+          <Stack.Screen
+            name="SchemeDetail"
+            component={SchemeDetailScreen}
+            options={({ route }) => ({ title: route.params.title || "Scheme Details" })}
+          />
+          <Stack.Screen
+            name="SavedSchemes"
+            component={SavedSchemesScreen}
+            options={{ title: "Saved Schemes" }}
           />
           <Stack.Screen
             name="Profile"

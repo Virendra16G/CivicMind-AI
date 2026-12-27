@@ -31,14 +31,23 @@ export function Navbar() {
           </div>
         </Link>
 
-        <nav className="hidden items-center gap-6 text-sm font-medium text-slate-700 md:flex">
-          <Link to="/" className="transition-colors hover:text-[#0F2942]">
-            Home
+        <nav className="hidden items-center gap-5 text-sm font-medium text-slate-700 md:flex">
+          <Link to="/scholarships" className="transition-colors hover:text-[#0F2942]">
+            Scholarships
+          </Link>
+          <Link to="/agriculture" className="transition-colors hover:text-[#0F2942]">
+            Agriculture
+          </Link>
+          <Link to="/welfare" className="transition-colors hover:text-[#0F2942]">
+            Welfare
           </Link>
           {user ? (
             <>
               <Link to="/dashboard" className="transition-colors hover:text-[#0F2942]">
                 Dashboard
+              </Link>
+              <Link to="/saved" className="transition-colors hover:text-[#0F2942]">
+                Saved
               </Link>
               <Link to="/profile" className="transition-colors hover:text-[#0F2942]">
                 Profile
@@ -106,11 +115,25 @@ export function Navbar() {
         <div className="border-t border-slate-200 bg-white px-4 py-4 md:hidden">
           <div className="flex flex-col gap-2.5 text-sm font-medium text-slate-700">
             <Link
-              to="/"
+              to="/scholarships"
               onClick={() => setMobileMenuOpen(false)}
               className="rounded-lg px-3 py-2 hover:bg-slate-50"
             >
-              Home
+              Scholarships
+            </Link>
+            <Link
+              to="/agriculture"
+              onClick={() => setMobileMenuOpen(false)}
+              className="rounded-lg px-3 py-2 hover:bg-slate-50"
+            >
+              Agriculture
+            </Link>
+            <Link
+              to="/welfare"
+              onClick={() => setMobileMenuOpen(false)}
+              className="rounded-lg px-3 py-2 hover:bg-slate-50"
+            >
+              Citizen Welfare
             </Link>
             {user ? (
               <>
@@ -120,6 +143,13 @@ export function Navbar() {
                   className="rounded-lg px-3 py-2 hover:bg-slate-50"
                 >
                   Dashboard
+                </Link>
+                <Link
+                  to="/saved"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="rounded-lg px-3 py-2 hover:bg-slate-50"
+                >
+                  Saved Schemes
                 </Link>
                 <Link
                   to="/profile"

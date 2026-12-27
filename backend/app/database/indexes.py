@@ -2,7 +2,7 @@
 
 import logging
 
-from pymongo import ASCENDING, DESCENDING, IndexModel
+from pymongo import ASCENDING, DESCENDING, TEXT, IndexModel
 from pymongo.asynchronous.database import AsyncDatabase
 from pymongo.errors import PyMongoError
 
@@ -15,6 +15,9 @@ REFRESH_TOKENS_COLLECTION = "refresh_tokens"
 AUTH_TOKENS_COLLECTION = "auth_tokens"
 CITIZEN_PROFILES_COLLECTION = "citizen_profiles"
 AUDIT_LOGS_COLLECTION = "audit_logs"
+SCHEMES_COLLECTION = "schemes"
+SAVED_SCHEMES_COLLECTION = "saved_schemes"
+RECENTLY_VIEWED_COLLECTION = "recently_viewed_schemes"
 
 
 async def ensure_indexes(db: AsyncDatabase) -> dict[str, list[str]]:
@@ -109,6 +112,67 @@ async def ensure_indexes(db: AsyncDatabase) -> dict[str, list[str]]:
             IndexModel(
                 [("actor_id", ASCENDING), ("created_at", DESCENDING)],
                 name="idx_audit_logs_actor_created",
+            ),
+        ],
+        SCHEMES_COLLECTION: [
+            IndexModel(
+                [("slug", ASCENDING)],
+                name="idx_schemes_slug_unique",
+                unique=True,
+            ),
+            IndexModel(
+                [
+                    ("domain", ASCENDING),
+                    ("status", ASCENDING),
+                    ("state_code", ASCENDING),
+                    ("is_sample_record", ASCENDING),
+                ],
+                name="idx_schemes_domain_status_state_sample",
+            ),
+            IndexModel(
+                [
+                    ("domain", ASCENDING),
+                    ("sub_category", ASCENDING),
+                    ("status", ASCENDING),
+                ],
+                name="idx_schemes_domain_subcategory_status_v2",
+            ),
+            IndexModel(
+                [("status", ASCENDING), ("updated_at", DESCENDING)],
+                name="idx_schemes_status_updated",
+            ),
+            IndexModel([("deadline", ASCENDING)], name="idx_schemes_deadline"),
+            IndexModel(
+                [
+                    ("title.en", TEXT),
+                    ("title.mr", TEXT),
+                    ("summary.en", TEXT),
+                    ("summary.mr", TEXT),
+                    ("tags", TEXT),
+                ],
+                name="idx_schemes_text_search",
+            ),
+        ],
+        SAVED_SCHEMES_COLLECTION: [
+            IndexModel(
+                [("user_id", ASCENDING), ("scheme_id", ASCENDING)],
+                name="idx_saved_schemes_user_scheme_unique",
+                unique=True,
+            ),
+            IndexModel(
+                [("user_id", ASCENDING), ("updated_at", DESCENDING)],
+                name="idx_saved_schemes_user_updated",
+            ),
+        ],
+        RECENTLY_VIEWED_COLLECTION: [
+            IndexModel(
+                [("user_id", ASCENDING), ("scheme_id", ASCENDING)],
+                name="idx_recently_viewed_user_scheme_unique",
+                unique=True,
+            ),
+            IndexModel(
+                [("user_id", ASCENDING), ("viewed_at", DESCENDING)],
+                name="idx_recently_viewed_user_viewed_desc",
             ),
         ],
     }

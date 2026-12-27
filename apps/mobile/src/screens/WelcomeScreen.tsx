@@ -64,10 +64,10 @@ export function WelcomeScreen({ navigation }: Props) {
           {user ? (
             <Pressable
               style={styles.primaryButton}
-              onPress={() => navigation.navigate("Profile")}
+              onPress={() => navigation.navigate("Dashboard")}
             >
               <Text style={styles.primaryButtonText}>
-                Open Profile ({user.full_name})
+                Open Dashboard ({user.full_name})
               </Text>
             </Pressable>
           ) : (
@@ -117,11 +117,14 @@ export function WelcomeScreen({ navigation }: Props) {
             key={domain.id}
             style={styles.card}
             onPress={() =>
-              navigation.navigate("DomainPreview", {
-                id: domain.id,
+              navigation.navigate("SchemeList", {
+                domain:
+                  domain.id === "scholarships"
+                    ? "scholarship"
+                    : domain.id === "agriculture"
+                      ? "agriculture"
+                      : "welfare",
                 title: domain.title,
-                marathiTitle: domain.marathiTitle,
-                summary: domain.summary,
               })
             }
           >

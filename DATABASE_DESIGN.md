@@ -193,27 +193,38 @@ Verified, structured catalog powering all 3 domains and **deterministic eligibil
   "updated_at": "ISODate"
 }
 ```
-- **Allowed `source_verification_status`:** `"draft"`, `"allowlisted_unreviewed"`, `"verified"`, `"stale"`, `"archived"`.
+- **Editorial Workflow `status`:** `"draft"`, `"pending_review"`, `"published"`, `"archived"`.
+- **Source Distinction:** `is_sample_record` (`true` for dev sample records, `false` for verified official records) + `source_verification_status` + `last_verified_at`.
 - **Standard MongoDB Indexes (does NOT consume Atlas Search index quota):**
   - `{ "slug": 1 }` (Unique)
-  - `{ "domain": 1, "state_code": 1, "source_verification_status": 1 }`
-  - `{ "deadline": 1 }`, `{ "next_review_due_at": 1 }`
+  - `{ "domain": 1, "status": 1, "state_code": 1, "is_sample_record": 1 }`
+  - `{ "domain": 1, "sub_category": 1, "status": 1 }`
+  - `{ "status": 1, "updated_at": -1 }`
+  - `{ "deadline": 1 }`
   - Standard MongoDB `$text` index on `title.en`, `title.mr`, `summary.en`, `summary.mr`, `tags`
 
-### 3.6 `saved_schemes`
+### 3.6 `saved_schemes` & `recently_viewed_schemes`
 ```json
+// saved_schemes
 {
   "_id": "ObjectId",
   "user_id": "ObjectId",
   "scheme_id": "ObjectId",
   "status": "saved",
   "notes": "Renew income certificate before March",
-  "reminder_date": "ISODate",
   "created_at": "ISODate",
   "updated_at": "ISODate"
 }
+
+// recently_viewed_schemes
+{
+  "_id": "ObjectId",
+  "user_id": "ObjectId",
+  "scheme_id": "ObjectId",
+  "viewed_at": "ISODate"
+}
 ```
-- **Indexes:** `{ "user_id": 1, "scheme_id": 1 }` (Unique), `{ "user_id": 1, "reminder_date": 1 }`.
+- **Indexes:** `saved_schemes`: `{ "user_id": 1, "scheme_id": 1 }` (Unique), `{ "user_id": 1, "updated_at": -1 }`; `recently_viewed_schemes`: `{ "user_id": 1, "scheme_id": 1 }` (Unique), `{ "user_id": 1, "viewed_at": -1 }`.
 
 ### 3.7 `documents`
 ```json

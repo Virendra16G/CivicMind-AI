@@ -62,6 +62,25 @@ async def get_current_user(
     return user
 
 
+async def get_optional_current_user(
+    credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer_scheme)],
+    settings: Annotated[Settings, Depends(get_settings)],
+) -> dict[str, Any] | None:
+    """Return authenticated user if a valid Bearer token is present, else None."""
+    if credentials is None or credentials.scheme.lower() != "bearer":
+        return None
+    try:
+        payload = decode_access_token(credentials.credentials, settings)
+    except jwt.PyJWTError:
+        return None
+    user_id_str = payload.get("sub")
+    if not user_id_str or not ObjectId.is_valid(user_id_str):
+        return None
+    db = mongodb_manager.get_database()
+    user = await db[USERS_COLLECTION].find_one({"_id": ObjectId(user_id_str), "is_active": True})
+    return user
+
+
 def require_roles(*allowed_roles: str) -> Callable[..., Any]:
     """Dependency factory enforcing that the authenticated user has one of allowed_roles."""
 

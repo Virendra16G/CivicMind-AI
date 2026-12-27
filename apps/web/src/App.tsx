@@ -3,6 +3,7 @@ import { Navbar } from "./components/Navbar";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { AuthProvider } from "./context/AuthContext";
 import { AdminUsersPage } from "./pages/AdminUsersPage";
+import { AgriculturePage } from "./pages/AgriculturePage";
 import { CmsPlaceholderPage } from "./pages/CmsPlaceholderPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { ForgotPasswordPage } from "./pages/ForgotPasswordPage";
@@ -10,7 +11,11 @@ import { LandingPage } from "./pages/LandingPage";
 import { LoginPage } from "./pages/LoginPage";
 import { ProfilePage } from "./pages/ProfilePage";
 import { RegisterPage } from "./pages/RegisterPage";
+import { SavedSchemesPage } from "./pages/SavedSchemesPage";
+import { SchemeDetailPage } from "./pages/SchemeDetailPage";
+import { ScholarshipsPage } from "./pages/ScholarshipsPage";
 import { VerifyEmailPage } from "./pages/VerifyEmailPage";
+import { WelfarePage } from "./pages/WelfarePage";
 
 export default function App() {
   return (
@@ -26,11 +31,23 @@ export default function App() {
               <Route path="/register" element={<RegisterPage />} />
               <Route path="/forgot-password" element={<ForgotPasswordPage />} />
               <Route path="/verify-email" element={<VerifyEmailPage />} />
+              <Route path="/scholarships" element={<ScholarshipsPage />} />
+              <Route path="/agriculture" element={<AgriculturePage />} />
+              <Route path="/welfare" element={<WelfarePage />} />
+              <Route path="/schemes/:slugOrId" element={<SchemeDetailPage />} />
               <Route
                 path="/dashboard"
                 element={
                   <ProtectedRoute>
                     <DashboardPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/saved"
+                element={
+                  <ProtectedRoute>
+                    <SavedSchemesPage />
                   </ProtectedRoute>
                 }
               />

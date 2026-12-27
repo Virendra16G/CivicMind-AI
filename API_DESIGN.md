@@ -91,10 +91,17 @@ Both the **Web Application** (`apps/web`) and the **Android Mobile Application**
 ### 4.4 Schemes & Deterministic Eligibility (`/api/v1/schemes`)
 | Method | Endpoint | Auth | Description |
 | :--- | :--- | :--- | :--- |
-| `GET` | `/api/v1/schemes` | Public | Filter verified schemes (`domain`, `state_code`, `category`, `max_income`, `education_level`, `q`, `page`, `page_size`). |
-| `GET` | `/api/v1/schemes/recommendations` | Own User | Deterministic profile-matched scheme recommendations ranked by rule match score. |
-| `GET` | `/api/v1/schemes/{slug_or_id}` | Public | Full bilingual scheme details, required documents, official URL, `source_verification_status`, and `last_verified_at`. |
-| `POST` | `/api/v1/schemes/{id}/check-eligibility` | Public / Auth | **Pure deterministic rule evaluation** using saved profile or ad-hoc form inputs. Never uses an LLM for calculations. |
+| `GET` | `/api/v1/schemes` | Public | Filter published schemes (`domain`, `sub_category`, `state_code`, `category`, `education_level`, `max_income`, `farmer_only`, `q`, `include_samples`, `sort_by`, `sort_order`, `page`, `page_size`). |
+| `GET` | `/api/v1/cms/schemes` | `content_manager` / `admin` | List schemes across all lifecycle statuses (`draft`, `pending_review`, `published`, `archived`). |
+| `GET` | `/api/v1/schemes/recommendations` | Authenticated | Non-AI deterministic profile-matched scheme recommendations ranked by rule match score. |
+| `GET` | `/api/v1/schemes/{slug_or_id}` | Public | Full bilingual scheme details, `status`, `data_origin`, `is_expired`, `last_verified_at`, required documents, and official URL. |
+| `POST` | `/api/v1/schemes/{id}/check-eligibility` | Public / Auth | **Pure deterministic rule evaluation** using saved profile or ad-hoc form inputs (preliminary indication only, not official approval). |
+| `POST` / `PUT` | `/api/v1/schemes`, `/api/v1/schemes/{id}` | `content_manager` / `admin` | Create or edit scheme records (Content Managers cannot publish/archive directly; audited in `audit_logs`). |
+| `POST` | `/api/v1/schemes/{id}/submit-review` | `content_manager` / `admin` | Move scheme to `pending_review` with audit reason. |
+| `POST` | `/api/v1/schemes/{id}/publish` | `admin` | Approve and publish scheme (`status: "published"`, sets `last_verified_at`, audited). |
+| `POST` | `/api/v1/schemes/{id}/archive` | `admin` | Archive scheme (`status: "archived"`, hidden from citizens, audited). |
+| `DELETE` | `/api/v1/schemes/{id}` | `admin` | Permanently delete scheme and clean up bookmarks/views (audited). |
+| `GET` / `POST` | `/api/v1/recently-viewed`, `/api/v1/recently-viewed/{scheme_id}` | Own User | Persist and retrieve recently viewed schemes across Web & Mobile. |
 
 **Sample Deterministic Eligibility Response:**
 ```json
