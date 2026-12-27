@@ -36,9 +36,13 @@ async def auth_client():
 
     transport = ASGITransport(app=app)
     async with AsyncClient(transport=transport, base_url="http://testserver") as ac:
-        await ac.post(
+        reg = await ac.post(
             "/api/v1/auth/register",
             json={"full_name": "Sneha Kulkarni", "email": TEST_EMAIL, "password": "Password123"},
+        )
+        await ac.post(
+            "/api/v1/auth/verify-email",
+            json={"token": reg.json()["dev_verification_token"]},
         )
         login = await ac.post(
             "/api/v1/auth/login",

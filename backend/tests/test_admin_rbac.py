@@ -59,6 +59,10 @@ async def rbac_fixture():
                 "password": "Password123",
             },
         )
+        await ac.post(
+            "/api/v1/auth/verify-email",
+            json={"token": reg_citizen.json()["dev_verification_token"]},
+        )
         citizen_id = reg_citizen.json()["user"]["id"]
 
         login_admin = await ac.post(

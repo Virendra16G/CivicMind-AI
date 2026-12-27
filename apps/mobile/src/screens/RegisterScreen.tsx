@@ -21,11 +21,13 @@ export function RegisterScreen({ navigation }: Props) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
+  const [devToken, setDevToken] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
   const handleRegister = async () => {
     setError(null);
     setSuccess(null);
+    setDevToken(null);
     setLoading(true);
     try {
       const res = await mobileRegister({
@@ -35,6 +37,7 @@ export function RegisterScreen({ navigation }: Props) {
         preferred_language: "en",
       });
       setSuccess(res.message);
+      setDevToken(res.dev_verification_token);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Registration failed.");
     } finally {
@@ -58,6 +61,19 @@ export function RegisterScreen({ navigation }: Props) {
         {success && (
           <View style={styles.successBox}>
             <Text style={styles.successText}>{success}</Text>
+            <Pressable
+              style={{ marginTop: 8 }}
+              onPress={() =>
+                navigation.navigate("VerifyEmail", {
+                  email: email.trim(),
+                  token: devToken || undefined,
+                })
+              }
+            >
+              <Text style={{ color: "#0F2942", fontWeight: "700", fontSize: 13 }}>
+                Verify Email Now →
+              </Text>
+            </Pressable>
           </View>
         )}
 

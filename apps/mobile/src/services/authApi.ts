@@ -110,6 +110,24 @@ export async function mobileLogout(refreshToken: string | null): Promise<void> {
   });
 }
 
+export async function mobileVerifyEmail(token: string): Promise<MessageResponse> {
+  const res = await fetch(`${API_BASE_URL}/api/v1/auth/verify-email`, {
+    method: "POST",
+    headers: MOBILE_HEADERS,
+    body: JSON.stringify({ token }),
+  });
+  return parseJson<MessageResponse>(res);
+}
+
+export async function mobileResendVerification(email: string): Promise<MessageResponse> {
+  const res = await fetch(`${API_BASE_URL}/api/v1/auth/resend-verification`, {
+    method: "POST",
+    headers: MOBILE_HEADERS,
+    body: JSON.stringify({ email }),
+  });
+  return parseJson<MessageResponse>(res);
+}
+
 export async function mobileForgotPassword(email: string): Promise<MessageResponse> {
   const res = await fetch(`${API_BASE_URL}/api/v1/auth/forgot-password`, {
     method: "POST",

@@ -45,7 +45,15 @@ export function LoginPage() {
             role="alert"
             className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
           >
-            {error}
+            <p>{error}</p>
+            {error.toLowerCase().includes("verify your email") && (
+              <Link
+                to="/verify-email"
+                className="mt-1.5 inline-block text-xs font-semibold text-[#0F2942] underline"
+              >
+                Verify email or resend verification link →
+              </Link>
+            )}
           </div>
         )}
 

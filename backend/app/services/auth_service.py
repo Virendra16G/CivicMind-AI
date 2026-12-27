@@ -198,6 +198,15 @@ async def authenticate_user(
             detail="Invalid email or password.",
         )
 
+    if not user.get("is_verified", False):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail=(
+                "Please verify your email address before signing in. "
+                "Check your inbox or request a new verification link."
+            ),
+        )
+
     await db[USERS_COLLECTION].update_one(
         {"_id": user["_id"]},
         {
@@ -240,32 +249,47 @@ async def rotate_refresh_token(
     device_info: str,
     settings: Settings,
 ) -> tuple[AuthTokenResponse, str]:
-    """Rotate refresh token; revoke entire token family if a revoked token is replayed."""
+    """Atomically rotate refresh token; revoke entire family on reuse or concurrent replay."""
     token_hash = hash_token(raw_refresh_token)
-    existing = await db[REFRESH_TOKENS_COLLECTION].find_one({"token_hash": token_hash})
     now = datetime.now(UTC)
 
-    if existing is None:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid or expired refresh token.",
-        )
+    # Atomic compare-and-swap: only ONE concurrent request can claim an unrevoked, unexpired token
+    claimed = await db[REFRESH_TOKENS_COLLECTION].find_one_and_update(
+        {
+            "token_hash": token_hash,
+            "revoked": False,
+            "expires_at": {"$gt": now},
+        },
+        {
+            "$set": {
+                "revoked": True,
+                "revoked_at": now,
+            }
+        },
+    )
 
-    if existing.get("revoked", False):
-        # Reuse detection: token theft suspected -> revoke entire token family immediately
-        await db[REFRESH_TOKENS_COLLECTION].update_many(
-            {"token_family_id": existing["token_family_id"]},
-            {"$set": {"revoked": True}},
-        )
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Refresh token reuse detected. Session has been revoked; please log in again.",
-        )
+    if claimed is None:
+        existing = await db[REFRESH_TOKENS_COLLECTION].find_one({"token_hash": token_hash})
+        if existing is None:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Invalid or expired refresh token.",
+            )
 
-    expires_at = existing["expires_at"]
-    if expires_at.tzinfo is None:
-        expires_at = expires_at.replace(tzinfo=UTC)
-    if expires_at <= now:
+        if existing.get("revoked", False):
+            # Reuse or concurrent replay detected -> revoke entire token family immediately
+            await db[REFRESH_TOKENS_COLLECTION].update_many(
+                {"token_family_id": existing["token_family_id"]},
+                {"$set": {"revoked": True}},
+            )
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail=(
+                    "Refresh token reuse detected. "
+                    "Session has been revoked; please log in again."
+                ),
+            )
+
         await db[REFRESH_TOKENS_COLLECTION].update_one(
             {"_id": existing["_id"]},
             {"$set": {"revoked": True}},
@@ -275,7 +299,7 @@ async def rotate_refresh_token(
             detail="Refresh token has expired.",
         )
 
-    user = await db[USERS_COLLECTION].find_one({"_id": existing["user_id"]})
+    user = await db[USERS_COLLECTION].find_one({"_id": claimed["user_id"]})
     if user is None or not user.get("is_active", False):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
@@ -288,11 +312,11 @@ async def rotate_refresh_token(
         client_type=client_type,
         device_info=device_info,
         settings=settings,
-        token_family_id=existing["token_family_id"],
+        token_family_id=claimed["token_family_id"],
     )
     await db[REFRESH_TOKENS_COLLECTION].update_one(
-        {"_id": existing["_id"]},
-        {"$set": {"revoked": True, "replaced_by_hash": hash_token(new_raw_refresh)}},
+        {"_id": claimed["_id"]},
+        {"$set": {"replaced_by_hash": hash_token(new_raw_refresh)}},
     )
 
     access_token, expires_in = create_access_token(

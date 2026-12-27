@@ -58,9 +58,13 @@ async def sec_env():
 async def test_csrf_rejects_mismatched_token_and_disallowed_origin(sec_env):
     client, _db = sec_env
     email = f"{SEC_PREFIX}csrf@example.com"
-    await client.post(
+    reg = await client.post(
         "/api/v1/auth/register",
         json={"full_name": "CSRF User", "email": email, "password": "Password123"},
+    )
+    await client.post(
+        "/api/v1/auth/verify-email",
+        json={"token": reg.json()["dev_verification_token"]},
     )
     login = await client.post(
         "/api/v1/auth/login",
@@ -95,7 +99,7 @@ async def test_content_manager_cannot_promote_and_last_admin_cannot_be_demoted(s
     )
     cm_id = reg_cm.json()["user"]["id"]
     await db[USERS_COLLECTION].update_one(
-        {"_id": ObjectId(cm_id)}, {"$set": {"role": "content_manager"}}
+        {"_id": ObjectId(cm_id)}, {"$set": {"role": "content_manager", "is_verified": True}}
     )
 
     login_cm = await client.post(
@@ -149,13 +153,21 @@ async def test_idor_isolation_between_two_citizens(sec_env):
     email_a = f"{SEC_PREFIX}usera@example.com"
     email_b = f"{SEC_PREFIX}userb@example.com"
 
-    await client.post(
+    reg_a = await client.post(
         "/api/v1/auth/register",
         json={"full_name": "Citizen A", "email": email_a, "password": "Password123"},
+    )
+    await client.post(
+        "/api/v1/auth/verify-email",
+        json={"token": reg_a.json()["dev_verification_token"]},
     )
     reg_b = await client.post(
         "/api/v1/auth/register",
         json={"full_name": "Citizen B", "email": email_b, "password": "Password123"},
+    )
+    await client.post(
+        "/api/v1/auth/verify-email",
+        json={"token": reg_b.json()["dev_verification_token"]},
     )
     user_b_id = reg_b.json()["user"]["id"]
 
@@ -273,6 +285,10 @@ async def test_logout_all_sessions_and_full_account_deletion_cleanup(sec_env):
     reg = await client.post(
         "/api/v1/auth/register",
         json={"full_name": "Session User", "email": email, "password": "Password123"},
+    )
+    await client.post(
+        "/api/v1/auth/verify-email",
+        json={"token": reg.json()["dev_verification_token"]},
     )
     uid = ObjectId(reg.json()["user"]["id"])
 

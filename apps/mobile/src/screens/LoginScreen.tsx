@@ -27,7 +27,7 @@ export function LoginScreen({ navigation }: Props) {
     setLoading(true);
     try {
       await login(email.trim(), password);
-      navigation.replace("Profile");
+      navigation.replace("Dashboard");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Login failed.");
     } finally {
@@ -85,6 +85,13 @@ export function LoginScreen({ navigation }: Props) {
           onPress={() => navigation.navigate("ForgotPassword")}
         >
           <Text style={styles.linkText}>Forgot password?</Text>
+        </Pressable>
+
+        <Pressable
+          style={styles.linkBtn}
+          onPress={() => navigation.navigate("VerifyEmail", { email: email.trim() || undefined })}
+        >
+          <Text style={styles.linkText}>Need to verify your email? Verify / Resend</Text>
         </Pressable>
 
         <Pressable

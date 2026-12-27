@@ -115,6 +115,15 @@ export async function verifyEmail(token: string): Promise<MessageResponse> {
   return parseJsonOrThrow<MessageResponse>(res);
 }
 
+export async function resendVerification(email: string): Promise<MessageResponse> {
+  const res = await fetch(`${API_BASE_URL}/api/v1/auth/resend-verification`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email }),
+  });
+  return parseJsonOrThrow<MessageResponse>(res);
+}
+
 export async function getProfile(accessToken: string): Promise<ProfileResponse> {
   const res = await fetch(`${API_BASE_URL}/api/v1/profile`, {
     headers: { Authorization: `Bearer ${accessToken}` },

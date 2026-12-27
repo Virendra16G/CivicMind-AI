@@ -108,9 +108,13 @@ async def test_register_and_reject_role_escalation(client: AsyncClient):
 
 async def test_web_cookie_csrf_refresh_rotation_and_reuse_detection(client: AsyncClient):
     email = f"{TEST_EMAIL_PREFIX}web@example.com"
-    await client.post(
+    reg = await client.post(
         "/api/v1/auth/register",
         json={"full_name": "Meera Joshi", "email": email, "password": "Password123"},
+    )
+    await client.post(
+        "/api/v1/auth/verify-email",
+        json={"token": reg.json()["dev_verification_token"]},
     )
 
     login = await client.post(
@@ -164,6 +168,10 @@ async def test_mobile_auth_expired_token_password_reset_and_logout(client: Async
     reg = await client.post(
         "/api/v1/auth/register",
         json={"full_name": "Rohan Deshmukh", "email": email, "password": "Password123"},
+    )
+    await client.post(
+        "/api/v1/auth/verify-email",
+        json={"token": reg.json()["dev_verification_token"]},
     )
     user_id = reg.json()["user"]["id"]
 
