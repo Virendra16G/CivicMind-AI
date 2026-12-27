@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "CivicMind AI",
+    "slug": "civicmind-ai",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "android": {
+      "package": "in.civicmind.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#0F2942"
+      }
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}

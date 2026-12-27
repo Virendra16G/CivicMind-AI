@@ -1,0 +1,57 @@
+services:
+  mongodb:
+    image: mongodb/mongodb-atlas-local:latest
+    container_name: civicmind-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: civicmind-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./backend/.env
+    environment:
+      MONGODB_URI: mongodb://mongodb:27017
+    depends_on:
+      mongodb:
+        condition: service_healthy
+
+  web:
+    image: node:22-alpine
+    container_name: civicmind-web
+    working_dir: /app
+    volumes:
+      - ./apps/web:/app
+      - web_node_modules:/app/node_modules
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_BASE_URL: http://localhost:8000
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    depends_on:
+      - backend
+
+  # Optional profile for Phase 4 Metasearch: docker compose --profile search up
+  searxng:
+    image: searxng/searxng:latest
+    container_name: civicmind-searxng
+    profiles: ["search"]
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./infrastructure/searxng:/etc/searxng:rw
+
+volumes:
+  mongodb_data:
+  web_node_modules:

@@ -1,0 +1,12 @@
+# SearXNG baseline settings (enabled in Phase 4 via `docker compose --profile search up`)
+use_default_settings: true
+
+server:
+  secret_key: "replace-with-random-hex-in-phase-4"
+  limiter: false
+  image_proxy: false
+
+search:
+  formats:
+    - html
+    - json
