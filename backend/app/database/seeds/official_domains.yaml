@@ -1,0 +1,136 @@
+# Curated Official Government Domain Allowlist — CivicMind AI (Phase 0 Seed)
+#
+# Governance Rule:
+# A .gov.in or .maharashtra.gov.in suffix alone NEVER marks a page as verified.
+# Hostnames listed here are approved official portal candidates for redirect
+# validation and Content Manager review. Individual schemes and documents still
+# require explicit human curator verification (`source_verification_status: "verified"`).
+
+version: 1
+domains:
+  - hostname: mahadbt.maharashtra.gov.in
+    organization_name: Directorate of Information Technology, Government of Maharashtra
+    jurisdiction: MH
+    domains:
+      - scholarship
+      - agriculture
+      - welfare
+    trust_tier: tier_1_official
+    is_active: true
+    notes: Primary Maharashtra Direct Benefit Transfer (DBT) portal for scholarships and farmer schemes.
+
+  - hostname: krishi.maharashtra.gov.in
+    organization_name: Department of Agriculture, Government of Maharashtra
+    jurisdiction: MH
+    domains:
+      - agriculture
+    trust_tier: tier_1_official
+    is_active: true
+    notes: Official Maharashtra Agriculture Department portal for subsidies and crop programs.
+
+  - hostname: aaplesarkar.mahaonline.gov.in
+    organization_name: Aaple Sarkar, Government of Maharashtra
+    jurisdiction: MH
+    domains:
+      - welfare
+      - scholarship
+      - agriculture
+    trust_tier: tier_1_official
+    is_active: true
+    notes: Citizen services portal for income, caste, domicile, and welfare certificates in Maharashtra.
+
+  - hostname: gr.maharashtra.gov.in
+    organization_name: Government Resolutions Portal, Government of Maharashtra
+    jurisdiction: MH
+    domains:
+      - scholarship
+      - agriculture
+      - welfare
+    trust_tier: tier_1_official
+    is_active: true
+    notes: Official repository of Maharashtra Government Resolutions (GRs).
+
+  - hostname: ladakibahin.maharashtra.gov.in
+    organization_name: Women and Child Development Department, Government of Maharashtra
+    jurisdiction: MH
+    domains:
+      - welfare
+    trust_tier: tier_1_official
+    is_active: true
+    notes: Official Maharashtra Mukhyamantri Majhi Ladki Bahin Yojana portal.
+
+  - hostname: jeevandayee.gov.in
+    organization_name: State Health Assurance Society, Government of Maharashtra
+    jurisdiction: MH
+    domains:
+      - welfare
+    trust_tier: tier_1_official
+    is_active: true
+    notes: Mahatma Jyotirao Phule Jan Arogya Yojana (MJPJAY) healthcare assistance portal.
+
+  - hostname: scholarships.gov.in
+    organization_name: National Scholarship Portal, Government of India
+    jurisdiction: CENTRAL
+    domains:
+      - scholarship
+    trust_tier: tier_1_official
+    is_active: true
+    notes: Central government portal for pre-matric, post-matric, and merit scholarships.
+
+  - hostname: pmkisan.gov.in
+    organization_name: Department of Agriculture & Farmers Welfare, Government of India
+    jurisdiction: CENTRAL
+    domains:
+      - agriculture
+    trust_tier: tier_1_official
+    is_active: true
+    notes: Official Pradhan Mantri Kisan Samman Nidhi (PM-KISAN) farmer income support portal.
+
+  - hostname: pmfby.gov.in
+    organization_name: Ministry of Agriculture & Farmers Welfare, Government of India
+    jurisdiction: CENTRAL
+    domains:
+      - agriculture
+    trust_tier: tier_1_official
+    is_active: true
+    notes: Pradhan Mantri Fasal Bima Yojana (PMFBY) crop insurance portal.
+
+  - hostname: myscheme.gov.in
+    organization_name: National e-Governance Division (NeGD), Government of India
+    jurisdiction: CENTRAL
+    domains:
+      - scholarship
+      - agriculture
+      - welfare
+    trust_tier: tier_1_official
+    is_active: true
+    notes: Official Government of India national scheme discovery directory.
+
+  - hostname: india.gov.in
+    organization_name: National Portal of India
+    jurisdiction: CENTRAL
+    domains:
+      - scholarship
+      - agriculture
+      - welfare
+    trust_tier: tier_1_official
+    is_active: true
+    notes: Official National Portal of India linking central and state ministries.
+
+  - hostname: pmjay.gov.in
+    organization_name: National Health Authority, Government of India
+    jurisdiction: CENTRAL
+    domains:
+      - welfare
+    trust_tier: tier_1_official
+    is_active: true
+    notes: Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (AB-PMJAY) portal.
+
+  - hostname: pmaymis.gov.in
+    organization_name: Ministry of Housing and Urban Affairs, Government of India
+    jurisdiction: CENTRAL
+    domains:
+      - welfare
+    trust_tier: tier_1_official
+    is_active: true
+    notes: Pradhan Mantri Awas Yojana (PMAY) housing assistance portal.

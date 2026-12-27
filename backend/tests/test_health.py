@@ -1,7 +1,7 @@
 """Automated Phase 0 tests for health, MongoDB connectivity, CORS, and error handling."""
 
-from httpx import ASGITransport, AsyncClient
 import pytest
+from httpx import ASGITransport, AsyncClient
 
 from app.core.config import get_settings
 from app.database.mongodb import mongodb_manager

@@ -33,7 +33,14 @@ Run automated backend tests:
 ```powershell
 cd backend
 .\.venv\Scripts\Activate.ps1
-pytest -v
+pytest -v -p no:cacheprovider
+```
+
+Bootstrap the initial administrator account (run once per environment; never hardcode credentials):
+```powershell
+cd backend
+.\.venv\Scripts\Activate.ps1
+python -m app.cli.bootstrap_admin
 ```
 
 ---

@@ -2,7 +2,6 @@
 
 import logging
 import time
-from typing import Optional
 
 from pymongo import AsyncMongoClient
 from pymongo.asynchronous.database import AsyncDatabase
@@ -17,7 +16,7 @@ class MongoDBManager:
     """Manages a single shared AsyncMongoClient pool for the FastAPI application."""
 
     def __init__(self) -> None:
-        self.client: Optional[AsyncMongoClient] = None
+        self.client: AsyncMongoClient | None = None
         self.db_name: str = "civicmind_ai"
 
     async def connect(self, settings: Settings) -> bool:
@@ -60,7 +59,7 @@ class MongoDBManager:
             raise RuntimeError("MongoDB client has not been initialized.")
         return self.client[self.db_name]
 
-    async def ping(self) -> tuple[bool, Optional[float], Optional[str]]:
+    async def ping(self) -> tuple[bool, float | None, str | None]:
         """Run an admin ping command and return (connected, latency_ms, error)."""
         if self.client is None:
             return False, None, "MongoDB client is not initialized."

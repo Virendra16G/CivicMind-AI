@@ -1,7 +1,7 @@
 """Health and database connectivity response schemas."""
 
 from datetime import datetime
-from typing import Literal, Optional
+from typing import Literal
 
 from pydantic import BaseModel
 
@@ -9,8 +9,8 @@ from pydantic import BaseModel
 class DatabaseStatusSummary(BaseModel):
     connected: bool
     database_name: str
-    latency_ms: Optional[float] = None
-    error: Optional[str] = None
+    latency_ms: float | None = None
+    error: str | None = None
 
 
 class HealthResponse(BaseModel):
@@ -28,7 +28,7 @@ class DatabaseCheckResponse(BaseModel):
     collection: str
     ping_ok: bool
     read_write_verified: bool
-    latency_ms: Optional[float] = None
-    last_heartbeat_id: Optional[str] = None
+    latency_ms: float | None = None
+    last_heartbeat_id: str | None = None
     checked_at: datetime
-    error: Optional[str] = None
+    error: str | None = None

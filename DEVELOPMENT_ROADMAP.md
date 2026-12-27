@@ -22,7 +22,8 @@ Every phase ends with a **working, tested, runnable application** compatible wit
 ### Phase 1: Auth, Security Hardening, Citizen Profile & Privacy Rights
 **Goal:** Secure Web/Mobile-ready authentication, explicit consent, profile management, and account export/deletion.
 - **Backend (Member 2):** `auth` module (JWT access + rotating refresh tokens with `token_family_id` reuse detection, Web CSRF double-submit + `Origin` check, Mobile cookie-less mode, tiered SlowAPI rate limits, lockout), `profiles` module (granular DPDP consent flags, optional Fernet encryption for sensitive fields, strict IDOR ownership checks, `GET /users/me/export`, `DELETE /users/me` cascade delete).
-- **Web Frontend (Member 1):** Landing page (clean government-tech UI), Login & Registration pages, CSRF-aware API client, Protected routes, Citizen Dashboard shell, Profile & Privacy/Consent settings page, Account Export/Delete flows, `EN`/`मराठी` switcher.
+- **Web Frontend (Member 1):** Landing page (clean government-tech UI), Login, Registration, Forgot Password, Email Verification, CSRF-aware API client, Protected & role-based routes, Citizen Dashboard shell, Profile & Privacy/Consent settings page, Account Export/Delete flows, Admin User Management & Audit Log view.
+- **Mobile Frontend (Member 1 — Auth Scope Only):** Equivalent authentication & profile screens (`Login`, `Register`, `ForgotPassword`, `Profile`) in Expo React Native using `expo-secure-store` (Android Keystore) and cookie-less `X-Client-Type: mobile` refresh flow. All other mobile domain/AI/metasearch modules remain in Phase 6.
 - **Exit Criteria:** Security & auth test suite passes (rotation, replay revocation, CSRF rejection, IDOR rejection, full account cascade deletion).
 
 ### Phase 2: Scheme Catalog, Deterministic Eligibility Engine & Domain Dashboards

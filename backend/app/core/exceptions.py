@@ -1,6 +1,7 @@
 """Centralized HTTP and application exception handlers."""
 
 import logging
+
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
@@ -62,7 +63,10 @@ def register_exception_handlers(app: FastAPI) -> None:
             status_code=503,
             content=_error_payload(
                 code="DATABASE_UNAVAILABLE",
-                message="Database service is currently unavailable. Please verify MongoDB connectivity.",
+                message=(
+                    "Database service is currently unavailable. "
+                    "Please verify MongoDB connectivity."
+                ),
                 request_id=request_id,
             ),
         )

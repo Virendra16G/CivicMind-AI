@@ -8,6 +8,7 @@ import {
   View,
 } from "react-native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
+import { useAuth } from "../context/AuthContext";
 import type { RootStackParamList } from "../navigation/types";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Welcome">;
@@ -46,6 +47,8 @@ const DOMAINS = [
 ];
 
 export function WelcomeScreen({ navigation }: Props) {
+  const { user } = useAuth();
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.container}>
@@ -58,12 +61,47 @@ export function WelcomeScreen({ navigation }: Props) {
             welfare schemes in Marathi & English.
           </Text>
 
+          {user ? (
+            <Pressable
+              style={styles.primaryButton}
+              onPress={() => navigation.navigate("Profile")}
+            >
+              <Text style={styles.primaryButtonText}>
+                Open Profile ({user.full_name})
+              </Text>
+            </Pressable>
+          ) : (
+            <View style={{ flexDirection: "row", gap: 10, marginTop: 18 }}>
+              <Pressable
+                style={[styles.primaryButton, { flex: 1, marginTop: 0 }]}
+                onPress={() => navigation.navigate("Login")}
+              >
+                <Text style={styles.primaryButtonText}>Sign In</Text>
+              </Pressable>
+              <Pressable
+                style={[
+                  styles.primaryButton,
+                  {
+                    flex: 1,
+                    marginTop: 0,
+                    backgroundColor: "rgba(255,255,255,0.16)",
+                  },
+                ]}
+                onPress={() => navigation.navigate("Register")}
+              >
+                <Text style={[styles.primaryButtonText, { color: "#FFFFFF" }]}>
+                  Register
+                </Text>
+              </Pressable>
+            </View>
+          )}
+
           <Pressable
-            style={styles.primaryButton}
+            style={{ marginTop: 12, alignItems: "center" }}
             onPress={() => navigation.navigate("Connectivity")}
           >
-            <Text style={styles.primaryButtonText}>
-              Test FastAPI & MongoDB Connection
+            <Text style={{ color: "#CBD5E1", fontSize: 12, fontWeight: "600" }}>
+              Test FastAPI & MongoDB Connection →
             </Text>
           </Pressable>
         </View>

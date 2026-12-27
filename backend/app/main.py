@@ -1,17 +1,20 @@
 """CivicMind AI FastAPI application entrypoint."""
 
-from contextlib import asynccontextmanager
 import logging
 import uuid
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from pymongo.errors import PyMongoError
 
 from app.api.v1.router import api_router
 from app.core.config import get_settings
 from app.core.exceptions import register_exception_handlers
 from app.core.logging import setup_logging
+from app.database.indexes import ensure_indexes
 from app.database.mongodb import mongodb_manager
+from app.database.seed import seed_official_domains
 
 settings = get_settings()
 setup_logging(settings.log_level)
@@ -22,7 +25,18 @@ logger = logging.getLogger("civicmind.main")
 async def lifespan(_: FastAPI):
     """Manage startup and shutdown resources cleanly."""
     logger.info("Starting %s in '%s' mode...", settings.app_name, settings.app_env)
-    await mongodb_manager.connect(settings)
+    connected = await mongodb_manager.connect(settings)
+    if connected:
+        try:
+            db = mongodb_manager.get_database()
+            await ensure_indexes(db)
+            await seed_official_domains(db)
+        except (PyMongoError, OSError, ValueError) as exc:
+            logger.warning(
+                "MongoDB index/seed initialization encountered an error: %s. "
+                "Continuing startup in degraded mode.",
+                exc,
+            )
     yield
     await mongodb_manager.disconnect()
     logger.info("%s stopped cleanly.", settings.app_name)

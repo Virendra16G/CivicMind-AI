@@ -1,6 +1,8 @@
 """Environment-based application configuration."""
 
 from functools import lru_cache
+from typing import Literal
+
 from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -31,6 +33,34 @@ class Settings(BaseSettings):
         "http://localhost:8081,http://127.0.0.1:8081,http://localhost:19006"
     )
 
+    # Phase 1: Auth, JWT & Cookie Security
+    jwt_secret_key: str = "dev-only-change-me-in-production-use-32-plus-random-bytes"
+    jwt_algorithm: str = "HS256"
+    access_token_expire_minutes: int = 15
+    refresh_token_expire_days: int = 7
+
+    cookie_secure: bool = False
+    cookie_samesite: Literal["lax", "strict", "none"] = "lax"
+
+    email_verify_expire_hours: int = 24
+    password_reset_expire_minutes: int = 30
+    frontend_base_url: str = "http://localhost:5173"
+
+    # Production-configurable email delivery (console in dev; smtp in prod)
+    email_provider: Literal["console", "smtp"] = "console"
+    email_from: str = "no-reply@civicmind.local"
+    smtp_host: str = ""
+    smtp_port: int = 587
+    smtp_username: str = ""
+    smtp_password: str = ""
+    smtp_use_tls: bool = True
+
+    # Phase 1: Rate Limiting & Login Lockout
+    auth_rate_limit_max_requests: int = 10
+    auth_rate_limit_window_seconds: int = 60
+    auth_lockout_max_attempts: int = 5
+    auth_lockout_minutes: int = 15
+
     @field_validator("api_v1_prefix")
     @classmethod
     def ensure_leading_slash(cls, value: str) -> str:
@@ -39,6 +69,10 @@ class Settings(BaseSettings):
     @property
     def cors_origin_list(self) -> list[str]:
         return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+
+    @property
+    def is_dev_or_test(self) -> bool:
+        return self.app_env.lower() in {"development", "test", "local"}
 
 
 @lru_cache

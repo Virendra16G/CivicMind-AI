@@ -1,5 +1,7 @@
 """Health and database connectivity endpoints."""
 
+from typing import Annotated
+
 from fastapi import APIRouter, Depends, Response, status
 
 from app.core.config import Settings, get_settings
@@ -8,6 +10,7 @@ from app.schemas.health import DatabaseCheckResponse, HealthResponse
 from app.services.health_service import get_health_status, verify_database_connectivity
 
 router = APIRouter(tags=["Health & Diagnostics"])
+SettingsDep = Annotated[Settings, Depends(get_settings)]
 
 
 @router.get(
@@ -16,7 +19,7 @@ router = APIRouter(tags=["Health & Diagnostics"])
     summary="API health check",
     description="Returns API readiness and MongoDB ping status.",
 )
-async def health_check(settings: Settings = Depends(get_settings)) -> HealthResponse:
+async def health_check(settings: SettingsDep) -> HealthResponse:
     return await get_health_status(settings=settings, db_manager=mongodb_manager)
 
 
@@ -24,11 +27,14 @@ async def health_check(settings: Settings = Depends(get_settings)) -> HealthResp
     "/health/db",
     response_model=DatabaseCheckResponse,
     summary="Database connectivity verification",
-    description="Development endpoint that verifies MongoDB ping and read/write against a lightweight test collection.",
+    description=(
+        "Development endpoint that verifies MongoDB ping and read/write "
+        "against a lightweight test collection."
+    ),
 )
 async def database_health_check(
     response: Response,
-    settings: Settings = Depends(get_settings),
+    settings: SettingsDep,
 ) -> DatabaseCheckResponse:
     result = await verify_database_connectivity(settings=settings, db_manager=mongodb_manager)
     if result.status != "ok":

@@ -71,6 +71,11 @@ Both the **Web Application** (`apps/web`) and the **Android Mobile Application**
 | `POST` | `/api/v1/auth/login` | Public (5/min) | Issues access token + refresh token (cookie + `csrf_token` for Web; JSON body for Mobile). |
 | `POST` | `/api/v1/auth/refresh` | Refresh + CSRF (Web) | Rotates refresh token; detects token reuse and revokes token family on replay. |
 | `POST` | `/api/v1/auth/logout` | Auth + CSRF (Web) | Revokes current refresh token family and clears cookies. |
+| `POST` | `/api/v1/auth/logout-all` | Auth + CSRF (Web) | Revokes all active refresh token families across all devices for the current user. |
+| `POST` | `/api/v1/auth/verify-email` | Public (rate-limited) | Consumes a single-use expiring email verification token. |
+| `POST` | `/api/v1/auth/resend-verification` | Public (rate-limited) | Re-issues a single-use verification link (non-enumerating). |
+| `POST` | `/api/v1/auth/forgot-password` | Public (rate-limited) | Sends a single-use expiring password reset link (non-enumerating). |
+| `POST` | `/api/v1/auth/reset-password` | Public (rate-limited) | Resets password and revokes all active refresh sessions. |
 | `GET` | `/api/v1/auth/me` | Authenticated | Returns current user's ID, role, email, and language preference. |
 
 ### 4.3 User Privacy, Profile & Account Rights (`/api/v1/users/me`, `/api/v1/profile`)

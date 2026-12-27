@@ -1,7 +1,7 @@
 """Health and database verification service logic."""
 
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from pymongo.errors import PyMongoError
 
@@ -26,7 +26,7 @@ async def get_health_status(
         service=settings.app_name,
         environment=settings.app_env,
         api_version="v1",
-        timestamp=datetime.now(timezone.utc),
+        timestamp=datetime.now(UTC),
         database=DatabaseStatusSummary(
             connected=connected,
             database_name=settings.mongodb_db_name,
@@ -40,7 +40,7 @@ async def verify_database_connectivity(
     settings: Settings, db_manager: MongoDBManager
 ) -> DatabaseCheckResponse:
     """Verify MongoDB ping plus read/write against a lightweight Phase 0 test collection."""
-    checked_at = datetime.now(timezone.utc)
+    checked_at = datetime.now(UTC)
     ping_ok, _, ping_error = await db_manager.ping()
 
     if not ping_ok:
