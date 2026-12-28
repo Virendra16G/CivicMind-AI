@@ -121,8 +121,9 @@ async def generate_grounded_answer(
                 f"https://generativelanguage.googleapis.com/v1beta/models/"
                 f"{settings.gemini_model}:generateContent?key={settings.gemini_api_key}"
             )
+            sys_prompt = _build_grounded_system_prompt(language)
             payload = {
-                "system_instruction": {"parts": [{"text": _build_grounded_system_prompt(language)}]},
+                "system_instruction": {"parts": [{"text": sys_prompt}]},
                 "contents": [{"parts": [{"text": user_prompt}]}],
                 "generationConfig": {"temperature": 0.1},
             }
@@ -164,7 +165,11 @@ async def generate_grounded_answer(
                 r.raise_for_status()
                 raw_answer = r.json()["message"]["content"]
     except Exception as exc:
-        logger.warning("LLM provider '%s' failed (%s); falling back to grounded extractive.", provider, exc)
+        logger.warning(
+            "LLM provider '%s' failed (%s); falling back to grounded extractive.",
+            provider,
+            exc,
+        )
 
     if not raw_answer:
         raw_answer = _extractive_grounded_answer(

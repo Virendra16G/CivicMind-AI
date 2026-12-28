@@ -1,11 +1,11 @@
 """Verified document ingestion pipeline: cleaning, language detection, chunking, embedding."""
 
-from datetime import UTC, datetime
 import hashlib
 import logging
 import re
-from typing import Any
 import unicodedata
+from datetime import UTC, datetime
+from typing import Any
 
 from bson import ObjectId
 from fastapi import HTTPException, status

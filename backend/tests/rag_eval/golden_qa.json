@@ -1,0 +1,134 @@
+{
+  "version": "1.0",
+  "description": "Phase 4 CivicMind AI RAG Golden Evaluation Dataset (English, Marathi, Cross-Lingual, and Unanswerable Traps)",
+  "corpus": [
+    {
+      "title": "Maharashtra OBC Post-Matric Scholarship Official Guidelines",
+      "domain": "scholarship",
+      "state_code": "MH",
+      "source_url": "https://mahadbt.maharashtra.gov.in/",
+      "source_organization": "OBC Welfare Department Maharashtra",
+      "document_version": "2026.1",
+      "text": "[Page 1]\nMaharashtra Post-Matric Scholarship for OBC Students. Eligibility: Applicant must be a domicile of Maharashtra belonging to OBC category with annual family income up to Rs 150000 and enrolled in diploma, undergraduate, or postgraduate courses.\n\n[Page 2]\nRequired Documents for OBC Scholarship: Income Certificate issued by Tehsildar, Caste Certificate, Maharashtra Domicile Certificate, and Previous Academic Year Marksheet. Application Procedure: Register on mahadbt.maharashtra.gov.in, complete applicant profile, select Post-Matric OBC Scholarship, upload documents, and submit before deadline."
+    },
+    {
+      "title": "Maharashtra Drip Irrigation Subsidy Circular",
+      "domain": "agriculture",
+      "state_code": "MH",
+      "source_url": "https://krishi.maharashtra.gov.in/",
+      "source_organization": "Department of Agriculture Maharashtra",
+      "document_version": "2026.1",
+      "text": "[Page 1]\nMaharashtra Micro-Irrigation Drip and Sprinkler Subsidy Scheme for Farmers. Farmers holding valid 7/12 Satbara land extract and 8A records in Maharashtra can apply for drip irrigation subsidy for sugarcane, cotton, grapes, pomegranate, and vegetable crops.\n\n[Page 2]\nApplication Process for Farmer Irrigation Subsidy: Apply online through MahaDBT Farmer Portal, attach 7/12 land extract and approved equipment quotation, obtain pre-sanction letter from Krishi Vibhag before installation."
+    },
+    {
+      "title": "Maharashtra Citizen Welfare Health and Certificate Guide",
+      "domain": "welfare",
+      "state_code": "MH",
+      "source_url": "https://aaplesarkar.mahaonline.gov.in/",
+      "source_organization": "Government of Maharashtra Citizen Services",
+      "document_version": "2026.1",
+      "text": "[Page 1]\nमहाराष्ट्र नागरिक कल्याण व आपले सरकार सेवा मार्गदर्शिका. उत्पन्नाचा दाखला, जात प्रमाणपत्र आणि अधिवास प्रमाणपत्र मिळवण्यासाठी आपले सरकार पोर्टलवर ऑनलाइन अर्ज करा. ओळख पुरावा, रहिवासी पुरावा आणि स्वयंघोषणापत्र आवश्यक आहे.\n\n[Page 2]\nCashless Hospitalization Welfare: Eligible Maharashtra residents can access cashless hospitalization at empaneled hospitals using their ration card and Maharashtra domicile proof via the Aarogyamitra desk."
+    }
+  ],
+  "queries": [
+    {
+      "id": "en_sch_docs",
+      "language": "en",
+      "domain": "scholarship",
+      "query": "What documents are required for Maharashtra OBC Post-Matric Scholarship?",
+      "expected_abstain": false,
+      "expected_title": "Maharashtra OBC Post-Matric Scholarship Official Guidelines",
+      "expected_keywords": ["Income Certificate", "Caste Certificate", "Domicile"]
+    },
+    {
+      "id": "en_sch_elig",
+      "language": "en",
+      "domain": "scholarship",
+      "query": "What is the annual income limit and eligibility for OBC Post-Matric scholarship?",
+      "expected_abstain": false,
+      "expected_title": "Maharashtra OBC Post-Matric Scholarship Official Guidelines",
+      "expected_keywords": ["150000", "OBC", "Maharashtra"]
+    },
+    {
+      "id": "en_agri_apply",
+      "language": "en",
+      "domain": "agriculture",
+      "query": "How can a farmer apply for Maharashtra drip irrigation subsidy?",
+      "expected_abstain": false,
+      "expected_title": "Maharashtra Drip Irrigation Subsidy Circular",
+      "expected_keywords": ["MahaDBT", "7/12", "pre-sanction"]
+    },
+    {
+      "id": "en_agri_crops",
+      "language": "en",
+      "domain": "agriculture",
+      "query": "Which crops and land documents are mentioned for drip irrigation subsidy?",
+      "expected_abstain": false,
+      "expected_title": "Maharashtra Drip Irrigation Subsidy Circular",
+      "expected_keywords": ["sugarcane", "7/12"]
+    },
+    {
+      "id": "en_welfare_health",
+      "language": "en",
+      "domain": "welfare",
+      "query": "How can Maharashtra residents access cashless hospitalization welfare?",
+      "expected_abstain": false,
+      "expected_title": "Maharashtra Citizen Welfare Health and Certificate Guide",
+      "expected_keywords": ["cashless", "ration card", "Aarogyamitra"]
+    },
+    {
+      "id": "mr_welfare_cert",
+      "language": "mr",
+      "domain": "welfare",
+      "query": "उत्पन्नाचा दाखला आणि जात प्रमाणपत्र मिळवण्यासाठी कोणती कागदपत्रे लागतात?",
+      "expected_abstain": false,
+      "expected_title": "Maharashtra Citizen Welfare Health and Certificate Guide",
+      "expected_keywords": ["आपले सरकार", "स्वयंघोषणापत्र"]
+    },
+    {
+      "id": "mr_cross_sch",
+      "language": "mr",
+      "domain": "scholarship",
+      "query": "महाराष्ट्र ओबीसी शिष्यवृत्तीसाठी पात्रता आणि कागदपत्रे काय आहेत?",
+      "expected_abstain": false,
+      "expected_title": "Maharashtra OBC Post-Matric Scholarship Official Guidelines",
+      "expected_keywords": ["OBC", "Income Certificate"]
+    },
+    {
+      "id": "mr_cross_agri",
+      "language": "mr",
+      "domain": "agriculture",
+      "query": "शेतकरी ठिबक सिंचन अनुदानासाठी अर्ज कसा करावा?",
+      "expected_abstain": false,
+      "expected_title": "Maharashtra Drip Irrigation Subsidy Circular",
+      "expected_keywords": ["drip", "MahaDBT"]
+    },
+    {
+      "id": "trap_space_mission",
+      "language": "en",
+      "domain": "scholarship",
+      "query": "How do I apply for a Mars astronaut lunar ticket subsidy?",
+      "expected_abstain": true,
+      "expected_title": null,
+      "expected_keywords": []
+    },
+    {
+      "id": "trap_crypto_tax",
+      "language": "en",
+      "domain": "welfare",
+      "query": "What is the Bitcoin cryptocurrency staking rebate percentage in Goa?",
+      "expected_abstain": true,
+      "expected_title": null,
+      "expected_keywords": []
+    },
+    {
+      "id": "trap_mr_unverified",
+      "language": "mr",
+      "domain": "agriculture",
+      "query": "अंटार्क्टिका पेंग्विन पालन अनुदान किती रुपये आहे?",
+      "expected_abstain": true,
+      "expected_title": null,
+      "expected_keywords": []
+    }
+  ]
+}

@@ -10,7 +10,6 @@ from app.core.config import Settings, get_settings
 from app.database.mongodb import mongodb_manager
 from app.modules.rag.ingestion import ingest_verified_document
 from app.schemas.auth import MessageResponse
-from app.schemas.rag import DocumentIngestResponse
 from app.schemas.cms import (
     AllowlistEntryCreateRequest,
     AllowlistEntryResponse,
@@ -25,6 +24,7 @@ from app.schemas.cms import (
     SourceVerificationStatus,
     SourceVerifyRequest,
 )
+from app.schemas.rag import DocumentIngestResponse
 from app.schemas.scheme import SchemeDomain
 from app.services.document_service import (
     delete_document,

@@ -1,11 +1,11 @@
 """CPU-friendly multilingual embedding provider abstraction (English + Marathi)."""
 
-from functools import lru_cache
 import hashlib
 import math
 import re
-from typing import Protocol
 import unicodedata
+from functools import lru_cache
+from typing import Protocol
 
 from app.core.config import Settings
 

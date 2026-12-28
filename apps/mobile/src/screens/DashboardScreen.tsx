@@ -64,6 +64,12 @@ export function DashboardScreen({ navigation }: Props) {
           />
           <View style={styles.quickRow}>
             <Pressable
+              style={[styles.quickBtn, { backgroundColor: "#F59E0B" }]}
+              onPress={() => navigation.navigate("Assistant")}
+            >
+              <Text style={[styles.quickBtnText, { color: "#0F172A" }]}>Ask AI</Text>
+            </Pressable>
+            <Pressable
               style={styles.quickBtn}
               onPress={() => navigation.navigate("SavedSchemes")}
             >
@@ -73,7 +79,7 @@ export function DashboardScreen({ navigation }: Props) {
               style={styles.quickBtn}
               onPress={() => navigation.navigate("Profile")}
             >
-              <Text style={styles.quickBtnText}>Profile & Consent</Text>
+              <Text style={styles.quickBtnText}>Profile</Text>
             </Pressable>
           </View>
         </View>

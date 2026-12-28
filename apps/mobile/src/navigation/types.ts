@@ -7,6 +7,7 @@ export type RootStackParamList = {
   VerifyEmail: { email?: string; token?: string } | undefined;
   ForgotPassword: undefined;
   Dashboard: undefined;
+  Assistant: undefined;
   SchemeList: {
     domain: SchemeDomain;
     title: string;

@@ -46,6 +46,9 @@ export function Navbar() {
               <Link to="/dashboard" className="transition-colors hover:text-[#0F2942]">
                 Dashboard
               </Link>
+              <Link to="/assistant" className="transition-colors hover:text-[#0F2942]">
+                AI Assistant
+              </Link>
               <Link to="/saved" className="transition-colors hover:text-[#0F2942]">
                 Saved
               </Link>
@@ -143,6 +146,13 @@ export function Navbar() {
                   className="rounded-lg px-3 py-2 hover:bg-slate-50"
                 >
                   Dashboard
+                </Link>
+                <Link
+                  to="/assistant"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="rounded-lg px-3 py-2 hover:bg-slate-50"
+                >
+                  AI Assistant
                 </Link>
                 <Link
                   to="/saved"

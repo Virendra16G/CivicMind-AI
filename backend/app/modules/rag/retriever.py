@@ -1,15 +1,15 @@
 """Hybrid Retrieval Engine: Vector + Keyword (BM25-style) + RRF + Deduplication."""
 
+import math
+import re
+import unicodedata
 from dataclasses import dataclass
 from functools import lru_cache
-import math
 from pathlib import Path
-import re
 from typing import Any
-import unicodedata
 
-from pymongo.asynchronous.database import AsyncDatabase
 import yaml
+from pymongo.asynchronous.database import AsyncDatabase
 
 from app.core.config import Settings
 from app.database.indexes import DOCUMENT_CHUNKS_COLLECTION
@@ -84,8 +84,9 @@ def _lexical_score(query_terms: set[str], doc_text: str) -> tuple[float, int]:
     if overlap == 0:
         return 0.0, 0
     # Normalized BM25-inspired saturation score
+    norm_factor = 1.2 * (0.25 + 0.75 * len(doc_tokens) / 120.0)
     tf_sum = sum(
-        (doc_tokens.count(t) * 2.2) / (doc_tokens.count(t) + 1.2 * (0.25 + 0.75 * len(doc_tokens) / 120.0))
+        (doc_tokens.count(t) * 2.2) / (doc_tokens.count(t) + norm_factor)
         for t in query_terms
         if t in doc_set
     )

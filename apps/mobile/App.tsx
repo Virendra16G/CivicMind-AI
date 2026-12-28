@@ -4,6 +4,7 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { StatusBar } from "expo-status-bar";
 import { AuthProvider } from "./src/context/AuthContext";
 import type { RootStackParamList } from "./src/navigation/types";
+import { AssistantScreen } from "./src/screens/AssistantScreen";
 import { ConnectivityScreen } from "./src/screens/ConnectivityScreen";
 import { DashboardScreen } from "./src/screens/DashboardScreen";
 import { DomainPreviewScreen } from "./src/screens/DomainPreviewScreen";
@@ -61,6 +62,11 @@ export default function App() {
             name="Dashboard"
             component={DashboardScreen}
             options={{ title: "Citizen Dashboard" }}
+          />
+          <Stack.Screen
+            name="Assistant"
+            component={AssistantScreen}
+            options={{ title: "CivicMind AI Assistant" }}
           />
           <Stack.Screen
             name="SchemeList"

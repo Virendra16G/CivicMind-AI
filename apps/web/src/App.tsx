@@ -5,6 +5,7 @@ import { AuthProvider } from "./context/AuthContext";
 import { AdminDashboardPage } from "./pages/AdminDashboardPage";
 import { AdminUsersPage } from "./pages/AdminUsersPage";
 import { AgriculturePage } from "./pages/AgriculturePage";
+import { AssistantPage } from "./pages/AssistantPage";
 import { CmsStudioPage } from "./pages/CmsStudioPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { ForgotPasswordPage } from "./pages/ForgotPasswordPage";
@@ -41,6 +42,14 @@ export default function App() {
                 element={
                   <ProtectedRoute>
                     <DashboardPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/assistant"
+                element={
+                  <ProtectedRoute>
+                    <AssistantPage />
                   </ProtectedRoute>
                 }
               />

@@ -1,7 +1,7 @@
 """End-to-end Phase 4 Bilingual RAG Orchestration Pipeline."""
 
-from datetime import UTC, datetime
 import time
+from datetime import UTC, datetime
 from typing import Any
 
 from bson import ObjectId
@@ -154,10 +154,11 @@ async def run_rag_chat(
             verdict = evaluate_scheme_eligibility(scheme_doc, attrs)
             eligibility_disclaimer = verdict.disclaimer
             summary_bits = "; ".join(c.message for c in verdict.checks[:4])
+            verdict_label = (
+                "preliminary rules matched" if verdict.preliminary_eligible else "review required"
+            )
             eligibility_note = (
-                f"Match score {verdict.match_score}% "
-                f"({'preliminary rules matched' if verdict.preliminary_eligible else 'review required'}): "
-                f"{summary_bits}"
+                f"Match score {verdict.match_score}% ({verdict_label}): {summary_bits}"
             )
 
     # Hybrid retrieval over verified document chunks

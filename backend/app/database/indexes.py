@@ -216,7 +216,11 @@ async def ensure_indexes(db: AsyncDatabase) -> dict[str, list[str]]:
                 unique=True,
             ),
             IndexModel(
-                [("domain", ASCENDING), ("state_code", ASCENDING), ("verification_status", ASCENDING)],
+                [
+                    ("domain", ASCENDING),
+                    ("state_code", ASCENDING),
+                    ("verification_status", ASCENDING),
+                ],
                 name="idx_chunks_domain_state_verified",
             ),
             IndexModel([("chunk_hash", ASCENDING)], name="idx_chunks_hash"),

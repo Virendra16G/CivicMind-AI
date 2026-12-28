@@ -66,7 +66,9 @@ class Settings(BaseSettings):
     max_upload_size_mb: int = 10
 
     # Phase 4: Centralized Bilingual RAG Engine (CPU-friendly & free-tier first)
-    embedding_provider: Literal["local_multilingual", "sentence_transformers"] = "local_multilingual"
+    embedding_provider: Literal["local_multilingual", "sentence_transformers"] = (
+        "local_multilingual"
+    )
     embedding_model_name: str = "intfloat/multilingual-e5-base"
     embedding_dimensions: int = 768
     rag_retrieval_backend: Literal["local", "atlas"] = "local"
