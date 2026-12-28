@@ -18,6 +18,12 @@ AUDIT_LOGS_COLLECTION = "audit_logs"
 SCHEMES_COLLECTION = "schemes"
 SAVED_SCHEMES_COLLECTION = "saved_schemes"
 RECENTLY_VIEWED_COLLECTION = "recently_viewed_schemes"
+DOCUMENTS_COLLECTION = "documents"
+SOURCES_COLLECTION = "sources"
+DOCUMENT_CHUNKS_COLLECTION = "document_chunks"
+CHAT_SESSIONS_COLLECTION = "chat_sessions"
+CHAT_MESSAGES_COLLECTION = "chat_messages"
+AI_TELEMETRY_COLLECTION = "ai_telemetry_logs"
 
 
 async def ensure_indexes(db: AsyncDatabase) -> dict[str, list[str]]:
@@ -173,6 +179,65 @@ async def ensure_indexes(db: AsyncDatabase) -> dict[str, list[str]]:
             IndexModel(
                 [("user_id", ASCENDING), ("viewed_at", DESCENDING)],
                 name="idx_recently_viewed_user_viewed_desc",
+            ),
+        ],
+        DOCUMENTS_COLLECTION: [
+            IndexModel(
+                [("content_hash", ASCENDING)],
+                name="idx_documents_content_hash_unique",
+                unique=True,
+            ),
+            IndexModel(
+                [("domain", ASCENDING), ("processing_status", ASCENDING)],
+                name="idx_documents_domain_processing",
+            ),
+            IndexModel(
+                [("verification_status", ASCENDING), ("created_at", DESCENDING)],
+                name="idx_documents_verification_created",
+            ),
+            IndexModel([("scheme_id", ASCENDING)], name="idx_documents_scheme_id"),
+        ],
+        SOURCES_COLLECTION: [
+            IndexModel(
+                [("source_url", ASCENDING), ("document_version", ASCENDING)],
+                name="idx_sources_url_version_unique",
+                unique=True,
+            ),
+            IndexModel(
+                [("verification_status", ASCENDING), ("updated_at", DESCENDING)],
+                name="idx_sources_verification_updated",
+            ),
+            IndexModel([("source_hostname", ASCENDING)], name="idx_sources_hostname"),
+        ],
+        DOCUMENT_CHUNKS_COLLECTION: [
+            IndexModel(
+                [("document_id", ASCENDING), ("chunk_index", ASCENDING)],
+                name="idx_chunks_doc_index_unique",
+                unique=True,
+            ),
+            IndexModel(
+                [("domain", ASCENDING), ("state_code", ASCENDING), ("verification_status", ASCENDING)],
+                name="idx_chunks_domain_state_verified",
+            ),
+            IndexModel([("chunk_hash", ASCENDING)], name="idx_chunks_hash"),
+        ],
+        CHAT_SESSIONS_COLLECTION: [
+            IndexModel(
+                [("user_id", ASCENDING), ("updated_at", DESCENDING)],
+                name="idx_chat_sessions_user_updated",
+            ),
+        ],
+        CHAT_MESSAGES_COLLECTION: [
+            IndexModel(
+                [("session_id", ASCENDING), ("created_at", ASCENDING)],
+                name="idx_chat_messages_session_created",
+            ),
+            IndexModel([("user_id", ASCENDING)], name="idx_chat_messages_user"),
+        ],
+        AI_TELEMETRY_COLLECTION: [
+            IndexModel(
+                [("abstained", ASCENDING), ("created_at", DESCENDING)],
+                name="idx_ai_telemetry_abstained_created",
             ),
         ],
     }

@@ -7,8 +7,29 @@ from pydantic import BaseModel, ConfigDict, Field, HttpUrl
 
 SchemeDomain = Literal["scholarship", "agriculture", "welfare"]
 SchemeLevel = Literal["state", "central"]
-SchemeStatus = Literal["draft", "pending_review", "published", "archived"]
-VerificationStatus = Literal["draft", "allowlisted_unreviewed", "verified", "stale", "archived"]
+SchemeStatus = Literal[
+    "draft",
+    "pending_review",
+    "verified",
+    "published",
+    "rejected",
+    "expired",
+    "withdrawn",
+    "needs_reverification",
+    "archived",
+]
+VerificationStatus = Literal[
+    "draft",
+    "pending_review",
+    "allowlisted_unreviewed",
+    "verified",
+    "rejected",
+    "expired",
+    "withdrawn",
+    "needs_reverification",
+    "stale",
+    "archived",
+]
 DataOrigin = Literal["verified_official", "sample_development"]
 SavedStatus = Literal["saved", "in_progress", "applied"]
 
@@ -129,6 +150,13 @@ class SchemeResponse(BaseModel):
 class SchemeWorkflowActionRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
+    reason: str = Field(..., min_length=5, max_length=300)
+
+
+class SchemeStatusTransitionRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    status: Literal["expired", "withdrawn", "needs_reverification", "archived"]
     reason: str = Field(..., min_length=5, max_length=300)
 
 

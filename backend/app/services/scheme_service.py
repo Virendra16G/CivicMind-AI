@@ -196,10 +196,17 @@ async def get_scheme_by_slug_or_id(
 async def create_scheme(
     db: AsyncDatabase, payload: SchemeCreateRequest, actor: dict[str, Any]
 ) -> SchemeResponse:
-    if actor["role"] != "admin" and payload.status in {"published", "archived"}:
+    if actor["role"] != "admin" and payload.status in {
+        "verified",
+        "published",
+        "rejected",
+        "expired",
+        "withdrawn",
+        "archived",
+    }:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail="Only administrators can publish or archive schemes directly.",
+            detail="Only administrators can verify, publish, reject, or archive schemes.",
         )
 
     now = datetime.now(UTC)
@@ -251,10 +258,17 @@ async def update_scheme(
     if existing is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Scheme not found.")
 
-    if actor["role"] != "admin" and payload.status in {"published", "archived"}:
+    if actor["role"] != "admin" and payload.status in {
+        "verified",
+        "published",
+        "rejected",
+        "expired",
+        "withdrawn",
+        "archived",
+    }:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail="Only administrators can publish or archive schemes.",
+            detail="Only administrators can verify, publish, reject, or archive schemes.",
         )
 
     updates = payload.model_dump(mode="json", exclude_none=True)
@@ -304,6 +318,120 @@ async def submit_scheme_for_review(
         target_id=oid,
         reason=reason,
         changes_summary=f"Submitted '{existing['slug']}' for admin approval",
+    )
+    updated = await db[SCHEMES_COLLECTION].find_one({"_id": oid})
+    return serialize_scheme(updated or existing)
+
+
+async def verify_scheme(
+    db: AsyncDatabase, scheme_id: str, reason: str, actor: dict[str, Any]
+) -> SchemeResponse:
+    """Admin reviewer verifies scheme content (Pending Review -> Verified)."""
+    if not ObjectId.is_valid(scheme_id):
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Scheme not found.")
+    oid = ObjectId(scheme_id)
+    existing = await db[SCHEMES_COLLECTION].find_one({"_id": oid})
+    if existing is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Scheme not found.")
+
+    now = datetime.now(UTC)
+    await db[SCHEMES_COLLECTION].update_one(
+        {"_id": oid},
+        {
+            "$set": {
+                "status": "verified",
+                "source_verification_status": "verified",
+                "verified_by": actor["_id"],
+                "last_verified_at": now,
+                "updated_at": now,
+            }
+        },
+    )
+    await record_audit_log(
+        db,
+        actor_id=actor["_id"],
+        actor_role=actor["role"],
+        action="scheme.verified",
+        target_collection=SCHEMES_COLLECTION,
+        target_id=oid,
+        reason=reason,
+        changes_summary=f"Verified scheme '{existing['slug']}' prior to publication",
+    )
+    updated = await db[SCHEMES_COLLECTION].find_one({"_id": oid})
+    return serialize_scheme(updated or existing)
+
+
+async def reject_scheme(
+    db: AsyncDatabase, scheme_id: str, reason: str, actor: dict[str, Any]
+) -> SchemeResponse:
+    """Admin reviewer rejects scheme submission back to Content Manager."""
+    if not ObjectId.is_valid(scheme_id):
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Scheme not found.")
+    oid = ObjectId(scheme_id)
+    existing = await db[SCHEMES_COLLECTION].find_one({"_id": oid})
+    if existing is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Scheme not found.")
+
+    now = datetime.now(UTC)
+    await db[SCHEMES_COLLECTION].update_one(
+        {"_id": oid},
+        {
+            "$set": {
+                "status": "rejected",
+                "source_verification_status": "rejected",
+                "updated_at": now,
+            }
+        },
+    )
+    await record_audit_log(
+        db,
+        actor_id=actor["_id"],
+        actor_role=actor["role"],
+        action="scheme.rejected",
+        target_collection=SCHEMES_COLLECTION,
+        target_id=oid,
+        reason=reason,
+        changes_summary=f"Rejected scheme '{existing['slug']}'",
+    )
+    updated = await db[SCHEMES_COLLECTION].find_one({"_id": oid})
+    return serialize_scheme(updated or existing)
+
+
+async def mark_scheme_status(
+    db: AsyncDatabase,
+    scheme_id: str,
+    new_status: str,
+    reason: str,
+    actor: dict[str, Any],
+) -> SchemeResponse:
+    """Admin marks a scheme as expired, withdrawn, needs_reverification, or archived."""
+    if not ObjectId.is_valid(scheme_id):
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Scheme not found.")
+    oid = ObjectId(scheme_id)
+    existing = await db[SCHEMES_COLLECTION].find_one({"_id": oid})
+    if existing is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Scheme not found.")
+
+    now = datetime.now(UTC)
+    await db[SCHEMES_COLLECTION].update_one(
+        {"_id": oid},
+        {
+            "$set": {
+                "status": new_status,
+                "source_verification_status": new_status,
+                "updated_at": now,
+            }
+        },
+    )
+    await record_audit_log(
+        db,
+        actor_id=actor["_id"],
+        actor_role=actor["role"],
+        action=f"scheme.{new_status}",
+        target_collection=SCHEMES_COLLECTION,
+        target_id=oid,
+        reason=reason,
+        changes_summary=f"Marked scheme '{existing['slug']}' as '{new_status}'",
     )
     updated = await db[SCHEMES_COLLECTION].find_one({"_id": oid})
     return serialize_scheme(updated or existing)

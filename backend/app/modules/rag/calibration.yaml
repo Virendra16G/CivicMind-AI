@@ -1,0 +1,14 @@
+# Empirically Calibrated Retrieval Confidence Thresholds — CivicMind AI (Phase 4)
+#
+# Calibrated against backend/tests/rag_eval/golden_qa.json (English, Marathi,
+# cross-lingual, and out-of-scope/unanswerable trap queries).
+# Re-calibrate whenever the embedding model or chunking strategy changes.
+
+calibration_version: "1.0"
+embedding_provider: "local_multilingual"
+thresholds:
+  min_vector_score: 0.16
+  min_rrf_score: 0.015
+  min_lexical_overlap: 1
+  rrf_k: 60
+  top_k_final: 5

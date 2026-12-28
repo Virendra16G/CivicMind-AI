@@ -2,9 +2,10 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Navbar } from "./components/Navbar";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { AuthProvider } from "./context/AuthContext";
+import { AdminDashboardPage } from "./pages/AdminDashboardPage";
 import { AdminUsersPage } from "./pages/AdminUsersPage";
 import { AgriculturePage } from "./pages/AgriculturePage";
-import { CmsPlaceholderPage } from "./pages/CmsPlaceholderPage";
+import { CmsStudioPage } from "./pages/CmsStudioPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { ForgotPasswordPage } from "./pages/ForgotPasswordPage";
 import { LandingPage } from "./pages/LandingPage";
@@ -63,7 +64,15 @@ export default function App() {
                 path="/cms"
                 element={
                   <ProtectedRoute allowedRoles={["content_manager", "admin"]}>
-                    <CmsPlaceholderPage />
+                    <CmsStudioPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/admin"
+                element={
+                  <ProtectedRoute allowedRoles={["admin"]}>
+                    <AdminDashboardPage />
                   </ProtectedRoute>
                 }
               />

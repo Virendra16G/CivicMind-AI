@@ -21,6 +21,7 @@ from app.schemas.scheme import (
     SchemeListResponse,
     SchemeResponse,
     SchemeStatus,
+    SchemeStatusTransitionRequest,
     SchemeUpdateRequest,
     SchemeWorkflowActionRequest,
 )
@@ -34,14 +35,17 @@ from app.services.scheme_service import (
     list_recently_viewed,
     list_saved_schemes,
     list_schemes,
+    mark_scheme_status,
     publish_scheme,
     record_recently_viewed,
+    reject_scheme,
     remove_saved_scheme,
     save_scheme,
     serialize_scheme,
     submit_scheme_for_review,
     update_saved_scheme,
     update_scheme,
+    verify_scheme,
 )
 
 router = APIRouter(tags=["Schemes, Eligibility & Bookmarks"])
@@ -159,6 +163,36 @@ async def submit_for_review(
 ) -> SchemeResponse:
     db = mongodb_manager.get_database()
     return await submit_scheme_for_review(db, scheme_id, payload.reason, curator)
+
+
+@router.post("/schemes/{scheme_id}/verify", response_model=SchemeResponse)
+async def verify_scheme_endpoint(
+    scheme_id: str,
+    payload: SchemeWorkflowActionRequest,
+    admin_user: AdminDep,
+) -> SchemeResponse:
+    db = mongodb_manager.get_database()
+    return await verify_scheme(db, scheme_id, payload.reason, admin_user)
+
+
+@router.post("/schemes/{scheme_id}/reject", response_model=SchemeResponse)
+async def reject_scheme_endpoint(
+    scheme_id: str,
+    payload: SchemeWorkflowActionRequest,
+    admin_user: AdminDep,
+) -> SchemeResponse:
+    db = mongodb_manager.get_database()
+    return await reject_scheme(db, scheme_id, payload.reason, admin_user)
+
+
+@router.post("/schemes/{scheme_id}/mark-status", response_model=SchemeResponse)
+async def mark_scheme_lifecycle_status(
+    scheme_id: str,
+    payload: SchemeStatusTransitionRequest,
+    admin_user: AdminDep,
+) -> SchemeResponse:
+    db = mongodb_manager.get_database()
+    return await mark_scheme_status(db, scheme_id, payload.status, payload.reason, admin_user)
 
 
 @router.post("/schemes/{scheme_id}/publish", response_model=SchemeResponse)

@@ -61,6 +61,23 @@ class Settings(BaseSettings):
     auth_lockout_max_attempts: int = 5
     auth_lockout_minutes: int = 15
 
+    # Phase 3: Secure Private Document Storage
+    upload_storage_dir: str = "private_uploads"
+    max_upload_size_mb: int = 10
+
+    # Phase 4: Centralized Bilingual RAG Engine (CPU-friendly & free-tier first)
+    embedding_provider: Literal["local_multilingual", "sentence_transformers"] = "local_multilingual"
+    embedding_model_name: str = "intfloat/multilingual-e5-base"
+    embedding_dimensions: int = 768
+    rag_retrieval_backend: Literal["local", "atlas"] = "local"
+    llm_provider: Literal["extractive", "gemini", "groq", "ollama"] = "extractive"
+    gemini_api_key: str = ""
+    gemini_model: str = "gemini-2.5-flash"
+    groq_api_key: str = ""
+    groq_model: str = "llama-3.3-70b-versatile"
+    ollama_base_url: str = "http://localhost:11434"
+    ollama_model: str = "qwen2.5:7b"
+
     @field_validator("api_v1_prefix")
     @classmethod
     def ensure_leading_slash(cls, value: str) -> str:

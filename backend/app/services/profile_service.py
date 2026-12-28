@@ -9,6 +9,8 @@ from pymongo.asynchronous.database import AsyncDatabase
 from app.core.security import verify_password
 from app.database.indexes import (
     AUTH_TOKENS_COLLECTION,
+    CHAT_MESSAGES_COLLECTION,
+    CHAT_SESSIONS_COLLECTION,
     CITIZEN_PROFILES_COLLECTION,
     RECENTLY_VIEWED_COLLECTION,
     REFRESH_TOKENS_COLLECTION,
@@ -300,6 +302,8 @@ async def delete_user_account(
     await db[CITIZEN_PROFILES_COLLECTION].delete_many({"user_id": uid})
     await db[SAVED_SCHEMES_COLLECTION].delete_many({"user_id": uid})
     await db[RECENTLY_VIEWED_COLLECTION].delete_many({"user_id": uid})
+    await db[CHAT_MESSAGES_COLLECTION].delete_many({"user_id": uid})
+    await db[CHAT_SESSIONS_COLLECTION].delete_many({"user_id": uid})
     await db[REFRESH_TOKENS_COLLECTION].delete_many({"user_id": uid})
     await db[AUTH_TOKENS_COLLECTION].delete_many({"user_id": uid})
     await db[USERS_COLLECTION].delete_one({"_id": uid})

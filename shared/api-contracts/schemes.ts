@@ -58,7 +58,16 @@ export interface SchemeItem {
   is_rolling_deadline: boolean;
   tags: string[];
   crop_categories: string[];
-  status: "draft" | "pending_review" | "published" | "archived";
+  status:
+    | "draft"
+    | "pending_review"
+    | "verified"
+    | "published"
+    | "rejected"
+    | "expired"
+    | "withdrawn"
+    | "needs_reverification"
+    | "archived";
   data_origin: "verified_official" | "sample_development";
   is_expired: boolean;
   source_name: string | null;

@@ -59,7 +59,7 @@ export function Navbar() {
               )}
               {user.role === "admin" && (
                 <Link
-                  to="/admin/users"
+                  to="/admin"
                   className="inline-flex items-center gap-1 text-amber-800 hover:text-amber-900"
                 >
                   <Shield className="h-3.5 w-3.5" />
@@ -169,7 +169,7 @@ export function Navbar() {
                 )}
                 {user.role === "admin" && (
                   <Link
-                    to="/admin/users"
+                    to="/admin"
                     onClick={() => setMobileMenuOpen(false)}
                     className="rounded-lg px-3 py-2 text-amber-800 hover:bg-amber-50"
                   >

@@ -33,6 +33,9 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 
+# Private uploaded PDFs (Phase 3)
+backend/private_uploads/
+
 # IDE
 .vscode/*
 !.vscode/extensions.json

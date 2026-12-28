@@ -13,7 +13,9 @@ from app.schemas.admin import (
     RoleUpdateRequest,
     StatusUpdateRequest,
 )
+from app.schemas.cms import AdminOverviewStats
 from app.services.admin_service import (
+    get_admin_overview_stats,
     list_audit_logs,
     list_users,
     update_user_role,
@@ -22,6 +24,12 @@ from app.services.admin_service import (
 
 router = APIRouter(prefix="/admin", tags=["Administration (RBAC)"])
 AdminDep = Annotated[dict[str, Any], Depends(require_roles("admin"))]
+
+
+@router.get("/overview", response_model=AdminOverviewStats)
+async def admin_overview(_admin: AdminDep) -> AdminOverviewStats:
+    db = mongodb_manager.get_database()
+    return await get_admin_overview_stats(db)
 
 
 @router.get("/users", response_model=AdminUserListResponse)

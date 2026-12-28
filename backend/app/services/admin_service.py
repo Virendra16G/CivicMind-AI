@@ -11,7 +11,11 @@ from pymongo.asynchronous.database import AsyncDatabase
 
 from app.database.indexes import (
     AUDIT_LOGS_COLLECTION,
+    DOCUMENTS_COLLECTION,
     REFRESH_TOKENS_COLLECTION,
+    SCHEMES_COLLECTION,
+    SOURCE_REGISTRY_COLLECTION,
+    SOURCES_COLLECTION,
     USERS_COLLECTION,
 )
 from app.schemas.admin import (
@@ -20,6 +24,7 @@ from app.schemas.admin import (
     AuditLogItem,
     AuditLogListResponse,
 )
+from app.schemas.cms import AdminOverviewStats
 from app.services.audit_service import record_audit_log
 
 
@@ -207,4 +212,76 @@ async def list_audit_logs(
         page=page,
         page_size=page_size,
         total_pages=max(1, math.ceil(total / page_size)),
+    )
+
+
+async def get_admin_overview_stats(db: AsyncDatabase) -> AdminOverviewStats:
+    """Aggregate live platform KPIs for the Phase 3 Admin Dashboard."""
+    now = datetime.now(UTC)
+    schemes = db[SCHEMES_COLLECTION]
+    users = db[USERS_COLLECTION]
+    sources = db[SOURCES_COLLECTION]
+    docs = db[DOCUMENTS_COLLECTION]
+
+    total_schemes = await schemes.count_documents({})
+    draft_schemes = await schemes.count_documents({"status": "draft"})
+    pending_reviews = await schemes.count_documents({"status": "pending_review"})
+    verified_schemes = await schemes.count_documents({"status": "verified"})
+    published_schemes = await schemes.count_documents({"status": "published"})
+    expired_schemes = await schemes.count_documents(
+        {
+            "$or": [
+                {"status": "expired"},
+                {"is_rolling_deadline": False, "deadline": {"$lt": now}},
+            ]
+        }
+    )
+    rejected_schemes = await schemes.count_documents({"status": "rejected"})
+    withdrawn_schemes = await schemes.count_documents({"status": "withdrawn"})
+    needs_reverification_schemes = await schemes.count_documents(
+        {"status": "needs_reverification"}
+    )
+    sample_schemes = await schemes.count_documents({"is_sample_record": True})
+
+    total_users = await users.count_documents({})
+    active_users = await users.count_documents({"is_active": True})
+    content_managers = await users.count_documents({"role": "content_manager"})
+    admins = await users.count_documents({"role": "admin"})
+
+    total_sources = await sources.count_documents({})
+    verified_sources = await sources.count_documents({"verification_status": "verified"})
+    allowlisted_domains = await db[SOURCE_REGISTRY_COLLECTION].count_documents(
+        {"is_active": True}
+    )
+
+    total_documents = await docs.count_documents({})
+    extracted_documents = await docs.count_documents({"processing_status": "extracted"})
+    needs_ocr_documents = await docs.count_documents({"processing_status": "needs_ocr"})
+    verified_documents = await docs.count_documents({"verification_status": "verified"})
+
+    recent_logs = await list_audit_logs(db, page=1, page_size=10)
+
+    return AdminOverviewStats(
+        total_schemes=total_schemes,
+        draft_schemes=draft_schemes,
+        pending_reviews=pending_reviews,
+        verified_schemes=verified_schemes,
+        published_schemes=published_schemes,
+        expired_schemes=expired_schemes,
+        rejected_schemes=rejected_schemes,
+        withdrawn_schemes=withdrawn_schemes,
+        needs_reverification_schemes=needs_reverification_schemes,
+        sample_schemes=sample_schemes,
+        total_users=total_users,
+        active_users=active_users,
+        content_managers=content_managers,
+        admins=admins,
+        total_sources=total_sources,
+        verified_sources=verified_sources,
+        allowlisted_domains=allowlisted_domains,
+        total_documents=total_documents,
+        extracted_documents=extracted_documents,
+        needs_ocr_documents=needs_ocr_documents,
+        verified_documents=verified_documents,
+        recent_audit_logs=recent_logs.items,
     )
