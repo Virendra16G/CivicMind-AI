@@ -71,6 +71,12 @@ export function DashboardScreen({ navigation }: Props) {
             </Pressable>
             <Pressable
               style={styles.quickBtn}
+              onPress={() => navigation.navigate("Metasearch")}
+            >
+              <Text style={styles.quickBtnText}>Metasearch</Text>
+            </Pressable>
+            <Pressable
+              style={styles.quickBtn}
               onPress={() => navigation.navigate("SavedSchemes")}
             >
               <Text style={styles.quickBtnText}>Saved ({savedCount})</Text>

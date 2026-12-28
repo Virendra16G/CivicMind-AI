@@ -24,6 +24,8 @@ DOCUMENT_CHUNKS_COLLECTION = "document_chunks"
 CHAT_SESSIONS_COLLECTION = "chat_sessions"
 CHAT_MESSAGES_COLLECTION = "chat_messages"
 AI_TELEMETRY_COLLECTION = "ai_telemetry_logs"
+METASEARCH_CACHE_COLLECTION = "metasearch_cache"
+METASEARCH_QUEUE_COLLECTION = "metasearch_review_queue"
 
 
 async def ensure_indexes(db: AsyncDatabase) -> dict[str, list[str]]:
@@ -242,6 +244,29 @@ async def ensure_indexes(db: AsyncDatabase) -> dict[str, list[str]]:
             IndexModel(
                 [("abstained", ASCENDING), ("created_at", DESCENDING)],
                 name="idx_ai_telemetry_abstained_created",
+            ),
+        ],
+        METASEARCH_CACHE_COLLECTION: [
+            IndexModel(
+                [("query_hash", ASCENDING)],
+                name="idx_metasearch_cache_hash_unique",
+                unique=True,
+            ),
+            IndexModel(
+                [("expires_at", ASCENDING)],
+                name="idx_metasearch_cache_ttl",
+                expireAfterSeconds=0,
+            ),
+        ],
+        METASEARCH_QUEUE_COLLECTION: [
+            IndexModel(
+                [("canonical_url", ASCENDING)],
+                name="idx_metasearch_queue_url_unique",
+                unique=True,
+            ),
+            IndexModel(
+                [("review_status", ASCENDING), ("created_at", DESCENDING)],
+                name="idx_metasearch_queue_status_created",
             ),
         ],
     }

@@ -8,6 +8,7 @@ export type RootStackParamList = {
   ForgotPassword: undefined;
   Dashboard: undefined;
   Assistant: undefined;
+  Metasearch: undefined;
   SchemeList: {
     domain: SchemeDomain;
     title: string;

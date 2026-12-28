@@ -10,6 +10,7 @@ import { DashboardScreen } from "./src/screens/DashboardScreen";
 import { DomainPreviewScreen } from "./src/screens/DomainPreviewScreen";
 import { ForgotPasswordScreen } from "./src/screens/ForgotPasswordScreen";
 import { LoginScreen } from "./src/screens/LoginScreen";
+import { MetasearchScreen } from "./src/screens/MetasearchScreen";
 import { ProfileScreen } from "./src/screens/ProfileScreen";
 import { RegisterScreen } from "./src/screens/RegisterScreen";
 import { SavedSchemesScreen } from "./src/screens/SavedSchemesScreen";
@@ -67,6 +68,11 @@ export default function App() {
             name="Assistant"
             component={AssistantScreen}
             options={{ title: "CivicMind AI Assistant" }}
+          />
+          <Stack.Screen
+            name="Metasearch"
+            component={MetasearchScreen}
+            options={{ title: "Metasearch" }}
           />
           <Stack.Screen
             name="SchemeList"

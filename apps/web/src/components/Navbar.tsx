@@ -41,6 +41,9 @@ export function Navbar() {
           <Link to="/welfare" className="transition-colors hover:text-[#0F2942]">
             Welfare
           </Link>
+          <Link to="/metasearch" className="transition-colors hover:text-[#0F2942]">
+            Metasearch
+          </Link>
           {user ? (
             <>
               <Link to="/dashboard" className="transition-colors hover:text-[#0F2942]">
@@ -137,6 +140,13 @@ export function Navbar() {
               className="rounded-lg px-3 py-2 hover:bg-slate-50"
             >
               Citizen Welfare
+            </Link>
+            <Link
+              to="/metasearch"
+              onClick={() => setMobileMenuOpen(false)}
+              className="rounded-lg px-3 py-2 hover:bg-slate-50"
+            >
+              Metasearch
             </Link>
             {user ? (
               <>

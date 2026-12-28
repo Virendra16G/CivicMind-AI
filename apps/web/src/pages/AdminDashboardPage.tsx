@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import {
+  AlertTriangle,
   CheckCircle2,
+  ExternalLink,
   FileText,
   Globe,
   Shield,
@@ -25,6 +27,12 @@ import {
   runSchemeWorkflowAction,
   verifySource,
 } from "../lib/cmsApi";
+import {
+  approveMetasearchQueueItem,
+  fetchMetasearchQueue,
+  rejectMetasearchQueueItem,
+  type ReviewQueueItem,
+} from "../lib/metasearchApi";
 
 export function AdminDashboardPage() {
   const { accessToken } = useAuth();
@@ -32,7 +40,8 @@ export function AdminDashboardPage() {
   const [schemes, setSchemes] = useState<SchemeItem[]>([]);
   const [sources, setSources] = useState<SourceRecord[]>([]);
   const [allowlist, setAllowlist] = useState<AllowlistEntry[]>([]);
-  const [tab, setTab] = useState<"review" | "sources" | "allowlist">("review");
+  const [metaQueue, setMetaQueue] = useState<ReviewQueueItem[]>([]);
+  const [tab, setTab] = useState<"review" | "sources" | "allowlist" | "metasearch">("review");
 
   const [newHost, setNewHost] = useState("");
   const [newOrg, setNewOrg] = useState("");
@@ -44,16 +53,18 @@ export function AdminDashboardPage() {
     if (!accessToken) return;
     setError(null);
     try {
-      const [ov, sc, src, al] = await Promise.all([
+      const [ov, sc, src, al, mq] = await Promise.all([
         fetchAdminOverview(accessToken),
         fetchCmsSchemes(accessToken),
         fetchSources(accessToken),
         fetchAllowlist(accessToken),
+        fetchMetasearchQueue(accessToken),
       ]);
       setStats(ov);
       setSchemes(sc.items);
       setSources(src.items);
       setAllowlist(al);
+      setMetaQueue(mq);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load admin dashboard.");
     }
@@ -130,6 +141,57 @@ export function AdminDashboardPage() {
     }
   };
 
+  const handleApproveMetasearch = async (item: ReviewQueueItem) => {
+    if (!accessToken) return;
+    const org = window.prompt(
+      "Official Source Organization name:",
+      item.source_organization || item.hostname
+    );
+    if (!org || org.trim().length < 2) return;
+    const verifiedContent = window.prompt(
+      "Paste verified official content to ingest into RAG (min 30 chars):",
+      item.snippet
+    );
+    if (!verifiedContent || verifiedContent.trim().length < 30) {
+      setError("Verified content must be at least 30 characters before RAG ingestion.");
+      return;
+    }
+    const reason = window.prompt("Audit approval reason (min 5 chars):", "Verified against official source");
+    if (!reason || reason.trim().length < 5) return;
+    setError(null);
+    setMessage(null);
+    try {
+      const updated = await approveMetasearchQueueItem(accessToken, item.id, {
+        source_organization: org.trim(),
+        verified_content: verifiedContent.trim(),
+        reason: reason.trim(),
+      });
+      setMessage(
+        `Metasearch item approved and ingested into RAG (${updated.ingested_chunk_count ?? 0} chunks).`
+      );
+      await loadAll();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Approval and RAG ingestion failed.");
+    }
+  };
+
+  const handleRejectMetasearch = async (itemId: string) => {
+    if (!accessToken) return;
+    const reason = window.prompt(
+      "Audit rejection reason (e.g., outdated, duplicate, unverified mirror; min 5 chars):"
+    );
+    if (!reason || reason.trim().length < 5) return;
+    setError(null);
+    setMessage(null);
+    try {
+      await rejectMetasearchQueueItem(accessToken, itemId, reason.trim());
+      setMessage("Metasearch item rejected and logged.");
+      await loadAll();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Rejection failed.");
+    }
+  };
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -199,6 +261,7 @@ export function AdminDashboardPage() {
           { id: "review" as const, label: `Scheme Verification Queue (${schemes.length})` },
           { id: "sources" as const, label: `Official Sources (${sources.length})` },
           { id: "allowlist" as const, label: `Domain Allowlist (${allowlist.length})` },
+          { id: "metasearch" as const, label: `Metasearch Review Queue (${metaQueue.length})` },
         ].map((t) => (
           <button
             key={t.id}
@@ -394,6 +457,93 @@ export function AdminDashboardPage() {
               </div>
             ))}
           </div>
+        </div>
+      )}
+
+      {tab === "metasearch" && (
+        <div className="mt-5 space-y-3">
+          {metaQueue.length === 0 ? (
+            <p className="text-sm text-slate-500">
+              No metasearch items in the review queue yet. Queue candidate results from the Metasearch page.
+            </p>
+          ) : (
+            metaQueue.map((item) => (
+              <div
+                key={item.id}
+                className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm lg:flex-row lg:items-start"
+              >
+                <div className="space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase ${
+                        item.review_status === "approved_and_ingested"
+                          ? "bg-emerald-100 text-emerald-800"
+                          : item.review_status === "rejected"
+                            ? "bg-red-100 text-red-800"
+                            : "bg-amber-100 text-amber-900"
+                      }`}
+                    >
+                      {item.review_status.replace(/_/g, " ")}
+                    </span>
+                    <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-700">
+                      {item.trust_tier.replace(/_/g, " ")}
+                    </span>
+                    <span className="text-xs text-slate-500">
+                      {item.domain} • {item.hostname}
+                    </span>
+                    {item.is_duplicate_in_kb && (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold text-amber-900">
+                        <AlertTriangle className="h-3 w-3" />
+                        Duplicate URL in KB
+                      </span>
+                    )}
+                  </div>
+                  <p className="font-bold text-[#0F2942]">{item.title}</p>
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 break-all text-xs font-medium text-blue-700 hover:underline"
+                  >
+                    {item.url}
+                    <ExternalLink className="h-3 w-3 shrink-0" />
+                  </a>
+                  <p className="text-xs text-slate-600">{item.snippet}</p>
+                  {item.ingested_chunk_count !== null && (
+                    <p className="text-[11px] font-semibold text-emerald-800">
+                      Ingested into RAG: {item.ingested_chunk_count} verified chunk(s)
+                    </p>
+                  )}
+                  {item.review_reason && (
+                    <p className="text-[11px] text-slate-500">
+                      Review note: {item.review_reason}
+                    </p>
+                  )}
+                </div>
+
+                {item.review_status === "pending_review" && (
+                  <div className="flex shrink-0 flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => void handleApproveMetasearch(item)}
+                      className="inline-flex items-center gap-1 rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-800"
+                    >
+                      <CheckCircle2 className="h-3.5 w-3.5" />
+                      Approve &amp; Ingest to RAG
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void handleRejectMetasearch(item.id)}
+                      className="inline-flex items-center gap-1 rounded-lg bg-red-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-800"
+                    >
+                      <XCircle className="h-3.5 w-3.5" />
+                      Reject
+                    </button>
+                  </div>
+                )}
+              </div>
+            ))
+          )}
         </div>
       )}
     </div>

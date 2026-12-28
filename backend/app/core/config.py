@@ -80,6 +80,14 @@ class Settings(BaseSettings):
     ollama_base_url: str = "http://localhost:11434"
     ollama_model: str = "qwen2.5:7b"
 
+    # Phase 5: Independent Metasearch Engine (SearXNG primary + optional free-tier APIs)
+    searxng_base_url: str = "http://localhost:8080"
+    brave_search_api_key: str = ""
+    tavily_api_key: str = ""
+    metasearch_timeout_seconds: float = 4.0
+    metasearch_cache_ttl_hours: int = 12
+    metasearch_rate_limit_max_requests: int = 10
+
     @field_validator("api_v1_prefix")
     @classmethod
     def ensure_leading_slash(cls, value: str) -> str:

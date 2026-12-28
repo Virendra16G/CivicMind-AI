@@ -11,6 +11,7 @@ import { DashboardPage } from "./pages/DashboardPage";
 import { ForgotPasswordPage } from "./pages/ForgotPasswordPage";
 import { LandingPage } from "./pages/LandingPage";
 import { LoginPage } from "./pages/LoginPage";
+import { MetasearchPage } from "./pages/MetasearchPage";
 import { ProfilePage } from "./pages/ProfilePage";
 import { RegisterPage } from "./pages/RegisterPage";
 import { SavedSchemesPage } from "./pages/SavedSchemesPage";
@@ -36,6 +37,7 @@ export default function App() {
               <Route path="/scholarships" element={<ScholarshipsPage />} />
               <Route path="/agriculture" element={<AgriculturePage />} />
               <Route path="/welfare" element={<WelfarePage />} />
+              <Route path="/metasearch" element={<MetasearchPage />} />
               <Route path="/schemes/:slugOrId" element={<SchemeDetailPage />} />
               <Route
                 path="/dashboard"
